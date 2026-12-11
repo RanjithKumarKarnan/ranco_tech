@@ -1,48 +1,51 @@
-import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { IconTile, PageHero, Section, SectionHeader } from '../components/ui';
-import { CtaBand, ProcessSteps } from '../components/sections';
+import { Button, Container, Label, MediaFrame, PageHero, RevealHeading, Section, SplitHeading, TagList } from '../components/ui';
+import { CtaBand, ProcessSection } from '../components/sections';
 import { services } from '../data/services';
 
 const ServicesPage = () => (
   <>
     <PageHero
+      tone="brand-tint"
       breadcrumbs={[{ label: 'Services' }]}
-      eyebrow="Services"
       title="Web, app and software development services"
-      lead="One team for everything your business needs online — strategy, design, development, launch and growth. Pick a service to see what’s included, typical timelines and answers to common questions."
-    />
+      lead="One team for everything your business needs online — strategy, design, development, launch and growth."
+      actions={<Button to="/contact" variant="solid-accent">Get a free quote <ArrowRight size={16} aria-hidden="true" /></Button>}
+    >
+      <Container>
+        <MediaFrame id="SERVICES-HERO" />
+      </Container>
+    </PageHero>
 
-    <Section>
-      <div className="grid gap-6 md:grid-cols-2">
-        {services.map((service) => (
-          <Link
-            key={service.slug}
-            to={`/services/${service.slug}`}
-            className="reveal group flex flex-col rounded-2xl border border-ink-100 bg-white p-8 transition duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-[0_20px_40px_-20px_rgb(13_95_83/0.25)]"
-          >
-            <div className="flex items-start justify-between gap-4">
-              <IconTile icon={service.icon} />
-              <ArrowRight size={20} className="text-ink-300 transition group-hover:translate-x-1 group-hover:text-brand-700" aria-hidden="true" />
+    {/* Service rows on a warm grey field, media right (reference: Product rows) */}
+    <Section tone="warm">
+      <SplitHeading label="All services" title="Pick a service" text="See what’s included, typical timelines and answers to common questions." />
+      <ol className="mt-16 lg:mt-24">
+        {services.map((service, i) => (
+          <li key={service.slug} className="grid grid-cols-1 items-center gap-8 border-t border-line py-12 md:grid-cols-12 md:gap-x-8 lg:py-16">
+            <div className="flex flex-col items-start md:col-span-5">
+              <Label className="text-brand-700">{String(i + 1).padStart(2, '0')} / {String(services.length).padStart(2, '0')}</Label>
+              <RevealHeading className="t-h2 mt-6">{service.name}</RevealHeading>
+              <p className="t-body-l text-dim mt-6 max-w-[512px]">{service.summary}</p>
+              <TagList items={service.offerings.slice(0, 4).map((o) => o.title)} className="mt-6" />
+              <Button to={`/services/${service.slug}`} variant="outline" className="mt-8">
+                Explore<span className="sr-only"> {service.name}</span> <ArrowRight size={16} aria-hidden="true" />
+              </Button>
             </div>
-            <h2 className="mt-6 text-xl font-semibold">{service.name}</h2>
-            <p className="mt-2 text-[15px] leading-relaxed text-ink-500">{service.summary}</p>
-            <ul className="mt-5 flex flex-wrap gap-2">
-              {service.offerings.slice(0, 4).map((o) => (
-                <li key={o.title} className="rounded-full bg-ink-50 px-3 py-1 text-xs font-medium text-ink-700 ring-1 ring-inset ring-ink-100">{o.title}</li>
-              ))}
-            </ul>
-          </Link>
+            <div className="reveal md:col-span-6 md:col-start-7">
+              <MediaFrame id={`SERVICES-ROW-${service.slug.toUpperCase()}`} />
+            </div>
+          </li>
         ))}
-      </div>
+      </ol>
     </Section>
 
-    <Section tone="muted">
-      <SectionHeader eyebrow="How we work" title="The same proven process for every project" />
-      <ProcessSteps />
-    </Section>
+    <ProcessSection title="The same proven process for every project" />
 
-    <CtaBand title="Not sure which service you need?" text="Book a free 30-minute discovery call. We’ll understand your goals and recommend the right approach — no obligation." />
+    <CtaBand
+      title="Not sure which service you need?"
+      text="Book a free 30-minute discovery call. We’ll understand your goals and recommend the right approach — no obligation."
+    />
   </>
 );
 

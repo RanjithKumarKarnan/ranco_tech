@@ -1,9 +1,8 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Linkedin, Instagram, Mail, Phone, MapPin, Clock } from 'lucide-react';
+import { Linkedin, Instagram } from 'lucide-react';
+import { SiFiverr } from 'react-icons/si';
 import { services } from '../data/services';
 import { SITE } from '../data/site';
-import { submitLead } from '../lib/submitLead';
 import { Container } from './ui';
 import { Logo } from './Header';
 
@@ -20,138 +19,85 @@ const legalLinks = [
   { label: 'Terms of Service', to: '/terms' },
 ];
 
-const NewsletterForm = () => {
-  const [email, setEmail] = useState('');
-  const [status, setStatus] = useState('idle'); // idle | loading | success | error
+const socials = [
+  { label: 'RanCoTech on LinkedIn', href: SITE.socials.linkedin, icon: Linkedin },
+  { label: 'RanCoTech on Instagram', href: SITE.socials.instagram, icon: Instagram },
+  { label: 'Hire RanCoTech on Fiverr', href: SITE.socials.fiverr, icon: SiFiverr },
+];
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setStatus('loading');
-    try {
-      await submitLead({ email, source: 'newsletter' }, 'New Newsletter Subscriber — RanCoTech Website');
-      setStatus('success');
-      setEmail('');
-    } catch {
-      setStatus('error');
-    }
-  };
+const linkClass = 'text-[15px] leading-[22px] text-white/60 transition-colors duration-150 hover:text-white';
 
-  if (status === 'success') {
-    return <p className="text-sm text-brand-200">Thanks for subscribing — we’ll be in touch.</p>;
-  }
-
-  return (
-    <form onSubmit={handleSubmit} className="mt-4">
-      <label htmlFor="newsletter-email" className="sr-only">Email address</label>
-      <div className="flex gap-2">
-        <input
-          id="newsletter-email"
-          type="email"
-          name="email"
-          required
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder="you@company.com"
-          className="min-w-0 flex-1 rounded-full border-0 bg-white/10 px-4 py-2.5 text-sm text-white placeholder:text-brand-200/60 ring-1 ring-inset ring-white/15 focus:ring-2 focus:ring-accent-500 focus:outline-none"
-        />
-        <button
-          type="submit"
-          disabled={status === 'loading'}
-          className="rounded-full bg-accent-500 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-600 disabled:opacity-60"
-        >
-          {status === 'loading' ? 'Sending…' : 'Subscribe'}
-        </button>
-      </div>
-      {status === 'error' && (
-        <p className="mt-2 text-xs text-accent-100">Something went wrong. Please try again or email {SITE.email}.</p>
-      )}
-    </form>
-  );
-};
-
-const FooterHeading = ({ children }) => (
-  <h2 className="mb-4 text-sm font-semibold uppercase tracking-[0.12em] text-white">{children}</h2>
+const FooterGroup = ({ title, children, className }) => (
+  <nav aria-label={title} className={className}>
+    <h2 className="text-[16px] leading-6 font-semibold text-white">{title}</h2>
+    <ul className="mt-4 space-y-2">{children}</ul>
+  </nav>
 );
 
+// Black footer; link groups start on columns 4, 7 and 10 (reference section 19)
 const Footer = () => (
-  <footer className="bg-brand-950 text-brand-100/80">
-    <Container className="grid gap-12 py-16 lg:grid-cols-12 lg:py-20">
-      <div className="lg:col-span-4">
-        <Logo light />
-        <p className="mt-4 max-w-sm text-sm leading-relaxed">
-          Web, mobile app and software development company in {SITE.city}, India — building fast, search-friendly digital
-          products for businesses worldwide since {SITE.foundingYear}.
-        </p>
-        <ul className="mt-6 space-y-3 text-sm">
-          <li className="flex items-center gap-3">
-            <Mail size={16} className="text-brand-300" aria-hidden="true" />
-            <a href={`mailto:${SITE.email}`} className="hover:text-white">{SITE.email}</a>
-          </li>
-          <li className="flex items-center gap-3">
-            <Phone size={16} className="text-brand-300" aria-hidden="true" />
-            <a href={SITE.phoneHref} className="hover:text-white">{SITE.phone}</a>
-          </li>
-          <li className="flex items-center gap-3">
-            <MapPin size={16} className="text-brand-300" aria-hidden="true" />
-            {SITE.city}, {SITE.region}, {SITE.country}
-          </li>
-          <li className="flex items-center gap-3">
-            <Clock size={16} className="text-brand-300" aria-hidden="true" />
-            {SITE.hours}
-          </li>
-        </ul>
-      </div>
+  <footer className="bg-solid text-white">
+    <Container className="pt-16 pb-24">
+      <div className="grid grid-cols-2 gap-x-8 gap-y-12 lg:grid-cols-12">
+        <div className="col-span-2 lg:col-span-3">
+          <Logo light />
+        </div>
 
-      <nav aria-label="Services" className="lg:col-span-3">
-        <FooterHeading>Services</FooterHeading>
-        <ul className="space-y-2.5 text-sm">
+        <FooterGroup title="Services" className="lg:col-span-3 lg:col-start-4">
           {services.map((service) => (
             <li key={service.slug}>
-              <Link to={`/services/${service.slug}`} className="hover:text-white">{service.name}</Link>
+              <Link to={`/services/${service.slug}`} className={linkClass}>{service.name}</Link>
             </li>
           ))}
-        </ul>
-      </nav>
+        </FooterGroup>
 
-      <nav aria-label="Company" className="lg:col-span-2">
-        <FooterHeading>Company</FooterHeading>
-        <ul className="space-y-2.5 text-sm">
+        <FooterGroup title="Company" className="lg:col-span-3 lg:col-start-7">
           {companyLinks.map((link) => (
             <li key={link.to}>
-              <Link to={link.to} className="hover:text-white">{link.label}</Link>
+              <Link to={link.to} className={linkClass}>{link.label}</Link>
             </li>
           ))}
-          <li>
-            <a href={SITE.socials.fiverr} target="_blank" rel="noopener noreferrer" className="hover:text-white">Hire us on Fiverr</a>
-          </li>
-        </ul>
-      </nav>
+        </FooterGroup>
 
-      <div className="lg:col-span-3">
-        <FooterHeading>Stay updated</FooterHeading>
-        <p className="text-sm leading-relaxed">Occasional tips on websites, apps and growing your business online. No spam.</p>
-        <NewsletterForm />
+        <div className="col-span-2 lg:col-span-3 lg:col-start-10">
+          <h2 className="text-[16px] leading-6 font-semibold">Contact</h2>
+          <ul className="mt-4 space-y-2">
+            <li><a href={`mailto:${SITE.email}`} className={linkClass}>{SITE.email}</a></li>
+            <li><a href={SITE.phoneHref} className={linkClass}>{SITE.phone}</a></li>
+            <li className="text-[15px] leading-[22px] text-white/60">{SITE.city}, {SITE.region}, {SITE.country}</li>
+            <li className="text-[15px] leading-[22px] text-white/60">{SITE.hours}</li>
+          </ul>
+
+          <h2 className="mt-10 text-[16px] leading-6 font-semibold">Follow us</h2>
+          <ul className="mt-4 flex gap-2">
+            {socials.map(({ label, href, icon: Icon }) => (
+              <li key={href}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white/80 transition-colors duration-150 hover:border-white hover:text-white"
+                >
+                  <Icon size={18} aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div className="mt-24 flex flex-col gap-4 border-t border-line-dark pt-8 sm:flex-row sm:items-center sm:justify-between">
+        <p className="t-small text-white/60">© {new Date().getFullYear()} {SITE.name}. All rights reserved.</p>
+        <ul className="flex flex-wrap gap-x-6 gap-y-2">
+          {legalLinks.map((link) => (
+            <li key={link.to}>
+              <Link to={link.to} className="t-small text-white/60 hover:text-white">{link.label}</Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </Container>
-
-    <div className="border-t border-white/10">
-      <Container className="flex flex-col items-center justify-between gap-4 py-6 pb-24 text-sm sm:flex-row sm:pb-6 sm:pr-24 lg:pr-24">
-        <p>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</p>
-        <div className="flex items-center gap-6">
-          {legalLinks.map((link) => (
-            <Link key={link.to} to={link.to} className="hover:text-white">{link.label}</Link>
-          ))}
-          <div className="flex gap-2">
-            <a href={SITE.socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="RanCoTech on LinkedIn" className="rounded-full p-2 hover:bg-white/10 hover:text-white">
-              <Linkedin size={18} aria-hidden="true" />
-            </a>
-            <a href={SITE.socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="RanCoTech on Instagram" className="rounded-full p-2 hover:bg-white/10 hover:text-white">
-              <Instagram size={18} aria-hidden="true" />
-            </a>
-          </div>
-        </div>
-      </Container>
-    </div>
   </footer>
 );
 

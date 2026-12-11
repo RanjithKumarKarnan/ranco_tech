@@ -32,7 +32,7 @@ const sections = [
   },
   {
     heading: 'Privacy',
-    body: <>How we handle personal information is described in our <Link to="/privacy-policy" className="text-[#0D5F53] font-semibold underline">Privacy Policy</Link>.</>,
+    body: <>How we handle personal information is described in our <Link to="/privacy-policy" className="font-semibold text-brand-700 underline">Privacy Policy</Link>.</>,
   },
   {
     heading: 'Governing law',
@@ -40,7 +40,7 @@ const sections = [
   },
   {
     heading: 'Contact',
-    body: <>Questions about these terms? Email <a href="mailto:info@rancotechnology.com" className="text-[#0D5F53] font-semibold underline">info@rancotechnology.com</a>.</>,
+    body: <>Questions about these terms? Email <a href="mailto:info@rancotechnology.com" className="font-semibold text-brand-700 underline">info@rancotechnology.com</a>.</>,
   },
 ];
 

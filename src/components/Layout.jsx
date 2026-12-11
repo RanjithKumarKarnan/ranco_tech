@@ -6,12 +6,12 @@ import FloatingButtons from './FloatingButtons';
 import ScrollToTop from './ScrollToTop';
 import usePageMeta from '../seo/usePageMeta';
 
-// Fade sections in as they scroll into view (see .reveal in index.css)
+// Fade blocks in and raise heading words as they scroll into view (see .reveal / .reveal-words in index.css)
 const useReveal = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const elements = document.querySelectorAll('.reveal:not(.is-visible)');
+    const elements = document.querySelectorAll('.reveal:not(.is-visible), .reveal-words:not(.is-visible)');
     if (!('IntersectionObserver' in window)) {
       elements.forEach((el) => el.classList.add('is-visible'));
       return;
@@ -39,7 +39,7 @@ const Layout = () => {
   return (
     <>
       <ScrollToTop />
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:shadow">
+      <a href="#main" className="pill pill-solid sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:h-10 focus:px-[18px]">
         Skip to content
       </a>
       <Header />

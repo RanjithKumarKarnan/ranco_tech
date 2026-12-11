@@ -57,7 +57,7 @@ const pages = {
   '/': {
     title: 'Web & App Development Company in India | RanCoTech',
     description:
-      'RanCoTech builds fast, SEO-ready websites, mobile apps and custom software for businesses in India and worldwide. 50+ projects, 5.0 client rating. Get a free quote.',
+      'RanCoTech builds fast, SEO-ready websites, mobile apps and custom software for businesses in India and worldwide. Get a free quote.',
     schema: [
       organization,
       { '@type': 'WebSite', '@id': `${SITE.url}/#website`, url: SITE.url, name: SITE.name, publisher: { '@id': `${SITE.url}/#organization` } },
@@ -78,13 +78,13 @@ const pages = {
   '/about': {
     title: 'About RanCoTech — Software Company in Trichy, India',
     description:
-      'RanCoTech is a web and app development company based in Trichy, Tamil Nadu, delivering digital products to 50+ clients across 11+ countries since 2022.',
+      'RanCoTech is a web and app development company based in Trichy, Tamil Nadu, delivering websites, apps and software for clients in India and abroad since 2022.',
     trail: [{ name: 'About', path: '/about' }],
   },
   '/testimonials': {
     title: 'Client Reviews & Testimonials | RanCoTech',
     description:
-      'Read what clients in the US, UK, Germany, the Netherlands, Singapore and beyond say about working with RanCoTech. 5.0 average rating across 50+ projects.',
+      'Where to read client reviews of RanCoTech, see the live websites we have built, and check our track record before you hire us.',
     trail: [{ name: 'Reviews', path: '/testimonials' }],
   },
   '/faq': {
@@ -97,7 +97,7 @@ const pages = {
   '/contact': {
     title: 'Contact RanCoTech — Get a Free Quote',
     description:
-      'Tell us about your website, app or software project and get a free quote. We reply within 2 hours on business days. Call or WhatsApp +91 93616 60714.',
+      'Tell us about your website, app or software project and get a free quote. We reply during business hours, Monday to Saturday. Call or WhatsApp +91 93616 60714.',
     trail: [{ name: 'Contact', path: '/contact' }],
     schema: [organization],
   },

@@ -10,12 +10,12 @@ const budgets = ['Under $500', '$500 – $1,000', '$1,000 – $5,000', '$5,000 �
 const emptyForm = { name: '', email: '', mobile: '', service: '', budget: '', message: '' };
 
 const inputClass =
-  'block w-full rounded-xl border-0 bg-white px-4 py-3 text-[15px] text-ink-900 ring-1 ring-inset ring-ink-200 placeholder:text-ink-300 focus:ring-2 focus:ring-inset focus:ring-brand-600 focus:outline-none transition';
+  'block w-full rounded-[4px] border border-line bg-white px-3 py-2.5 text-[15px] leading-5 text-ink placeholder:text-muted transition-colors duration-150 hover:border-ink/40 focus:border-ink focus:outline-none focus-visible:outline-none focus:ring-2 focus:ring-brand-700/30 user-invalid:border-accent-700';
 
 const Field = ({ id, label, required, children }) => (
   <div>
-    <label htmlFor={id} className="mb-2 block text-sm font-medium text-ink-900">
-      {label} {required && <span className="text-accent-600" aria-hidden="true">*</span>}
+    <label htmlFor={id} className="mb-2 block text-[14px] leading-5 font-medium">
+      {label} {required && <span className="text-accent-700" aria-hidden="true">*</span>}
     </label>
     {children}
   </div>
@@ -45,19 +45,13 @@ const ContactForm = () => {
 
   if (status === 'success') {
     return (
-      <div className="rounded-3xl border border-ink-100 bg-white p-10 text-center shadow-[0_24px_48px_-24px_rgb(13_95_83/0.25)] sm:p-14" role="status">
-        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-brand-50 text-brand-700">
-          <CheckCircle2 size={28} aria-hidden="true" />
-        </span>
-        <h2 className="mt-6 text-2xl font-bold">Thanks — we’ve got your message</h2>
-        <p className="mx-auto mt-3 max-w-md text-ink-500">
-          We’ll reply to <strong className="text-ink-900">{submittedEmail || 'your email'}</strong>, usually within 2 hours on business days.
+      <div className="flex flex-col items-start bg-white p-8 lg:p-12" role="status">
+        <CheckCircle2 size={40} strokeWidth={1.4} className="text-brand-700" aria-hidden="true" />
+        <h2 className="t-h2 mt-8">Thanks — we’ve got your message</h2>
+        <p className="t-body text-dim mt-4 max-w-md">
+          We’ll reply to <strong className="text-ink">{submittedEmail || 'your email'}</strong>, during business hours (Monday to Saturday, IST).
         </p>
-        <button
-          type="button"
-          onClick={() => setStatus('idle')}
-          className="mt-8 rounded-full bg-brand-700 px-6 py-3 text-sm font-semibold text-white hover:bg-brand-800"
-        >
+        <button type="button" onClick={() => setStatus('idle')} className="pill pill-solid mt-8">
           Send another message
         </button>
       </div>
@@ -67,10 +61,10 @@ const ContactForm = () => {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-3xl border border-ink-100 bg-white p-7 shadow-[0_24px_48px_-24px_rgb(13_95_83/0.25)] sm:p-10"
+      className="bg-white p-6 sm:p-8 lg:p-12"
     >
-      <h2 className="text-2xl font-bold">Tell us about your project</h2>
-      <p className="mt-2 text-sm text-ink-500">Fields marked <span className="text-accent-600">*</span> are required.</p>
+      <h2 className="t-h3">Tell us about your project</h2>
+      <p className="t-small text-dim mt-3">Fields marked <span className="text-accent-700">*</span> are required.</p>
 
       <div className="mt-8 grid gap-5 sm:grid-cols-2">
         <Field id="name" label="Full name" required>
@@ -113,7 +107,7 @@ const ContactForm = () => {
       </div>
 
       {status === 'error' && (
-        <p className="mt-6 rounded-xl bg-accent-50 px-4 py-3 text-sm text-accent-700" role="alert">
+        <p className="t-body mt-6 border-l-2 border-accent-700 bg-accent-50 px-4 py-3 text-accent-700" role="alert">
           Something went wrong sending your message. Please email us at{' '}
           <a href={`mailto:${SITE.email}`} className="font-semibold underline">{SITE.email}</a> or WhatsApp {SITE.phone}.
         </p>
@@ -122,11 +116,11 @@ const ContactForm = () => {
       <button
         type="submit"
         disabled={status === 'loading'}
-        className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent-500 px-6 py-4 text-[15px] font-semibold text-white transition-colors hover:bg-accent-600 disabled:opacity-60"
+        className="pill pill-solid mt-8 disabled:opacity-60"
       >
-        {status === 'loading' ? 'Sending…' : <>Send my request <Send size={17} aria-hidden="true" /></>}
+        {status === 'loading' ? 'Sending…' : <>Send my request <Send size={16} aria-hidden="true" /></>}
       </button>
-      <p className="mt-4 text-center text-xs text-ink-500">
+      <p className="t-small text-dim mt-4">
         By submitting, you agree to our{' '}
         <Link to="/privacy-policy" className="underline hover:text-brand-700">privacy policy</Link>. We never sell your data.
       </p>

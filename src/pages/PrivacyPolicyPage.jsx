@@ -1,6 +1,6 @@
 import LegalPage from '../components/LegalPage';
 
-const email = <a href="mailto:info@rancotechnology.com" className="text-[#0D5F53] font-semibold underline">info@rancotechnology.com</a>;
+const email = <a href="mailto:info@rancotechnology.com" className="font-semibold text-brand-700 underline">info@rancotechnology.com</a>;
 
 const sections = [
   {
@@ -49,7 +49,7 @@ const sections = [
   },
   {
     heading: 'Contact',
-    body: <>RanCoTech, Trichy, Tamil Nadu, India · {email} · <a href="tel:+919361660714" className="text-[#0D5F53] font-semibold underline">+91 93616 60714</a></>,
+    body: <>RanCoTech, Trichy, Tamil Nadu, India · {email} · <a href="tel:+919361660714" className="font-semibold text-brand-700 underline">+91 93616 60714</a></>,
   },
 ];
 

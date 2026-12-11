@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
-const HEADER_OFFSET = 96; // fixed 72px header + breathing room
+const HEADER_OFFSET = 96; // fixed 80px header + 16px breathing room
 
 // offsetTop ignores CSS transforms, so entrance animations (e.g. y: 40) don't skew the target
 const getPageTop = (el) => {

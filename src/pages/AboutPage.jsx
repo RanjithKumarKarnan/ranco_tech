@@ -1,7 +1,24 @@
-import { Target, Eye } from 'lucide-react';
-import { IconTile, PageHero, Section, SectionHeader } from '../components/ui';
-import { CtaBand, ProcessSteps, StatsRow } from '../components/sections';
+import { ArrowRight } from 'lucide-react';
+import { Breadcrumbs, Button, Label, MediaFrame, RevealHeading, Section, SplitHeading, TagList } from '../components/ui';
+import { BenefitCard, CardGrid, CtaBand, FlushSplit, ProcessSection, StatsSection } from '../components/sections';
 import { SITE } from '../data/site';
+
+const story = [
+  `RanCoTech — short for Ranco Technology — started in ${SITE.foundingYear} in ${SITE.city}, Tamil Nadu, with a simple idea: businesses everywhere deserve world-class digital products, built by people who genuinely care about the result.`,
+  'We began by building websites for international clients on Fiverr. That work confirmed what we believed from the start: clear communication and dependable delivery matter as much as good code.',
+  'Today our team of developers and designers delivers websites, e-commerce stores, mobile apps and custom software for clients across India, Europe, North America and Asia — with the same personal attention on every project.',
+];
+
+const purpose = [
+  {
+    label: 'Our mission',
+    text: 'To empower businesses worldwide by bridging the gap between bold ideas and powerful technology — delivering solutions that create real, measurable impact.',
+  },
+  {
+    label: 'Our vision',
+    text: 'To become the most trusted global technology partner for growing businesses — known for quality, speed, and the ability to turn ambitious ideas into reality.',
+  },
+];
 
 const values = [
   { title: 'Honest communication', text: 'Clear scopes, realistic timelines and straight answers — including when something isn’t a good fit.' },
@@ -17,89 +34,73 @@ const stack = [
   { group: 'Cloud & DevOps', items: ['AWS', 'Google Cloud', 'Docker', 'Nginx'] },
 ];
 
+// Label on the left, text from column 5 (reference: About label/text rows)
+const LabelRow = ({ label, children }) => (
+  <div className="grid grid-cols-1 gap-6 border-t border-line py-12 lg:grid-cols-12 lg:gap-x-8 lg:py-16">
+    <Label className="lg:col-span-3">{label}</Label>
+    <div className="lg:col-span-7 lg:col-start-5">{children}</div>
+  </div>
+);
+
 const AboutPage = () => (
   <>
-    <PageHero
-      breadcrumbs={[{ label: 'About' }]}
-      eyebrow="About RanCoTech"
-      title="A software company from Trichy, building for the world"
-      lead={`Since ${SITE.foundingYear}, we’ve helped startups, schools, healthcare institutions and growing businesses in 11+ countries launch websites, apps and software that work.`}
-    />
+    {/* 50/50 hero: text left, square portrait flush right */}
+    <FlushSplit mediaId="ABOUT-HERO" minHeight="50vw" className="bg-accent-100" contentClassName="justify-center pt-32 pb-16 lg:pt-48 lg:pb-24">
+      <Breadcrumbs items={[{ label: 'About' }]} />
+      <RevealHeading as="h1" className="t-h1 mt-6 text-accent-700">A software company from Trichy, building for the world</RevealHeading>
+      <p className="t-lead mt-8 max-w-[512px]">
+        {`Since ${SITE.foundingYear}, we’ve helped startups, schools, healthcare institutions and growing businesses in India and abroad launch websites, apps and software that work.`}
+      </p>
+      <div className="mt-8 flex flex-wrap gap-2">
+        <Button to="/contact" variant="solid-accent">Work with us <ArrowRight size={16} aria-hidden="true" /></Button>
+        <Button to="/projects" variant="outline-accent">See our work</Button>
+      </div>
+    </FlushSplit>
 
     <Section>
-      <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
-        <div className="reveal">
-          <h2 className="text-3xl font-bold leading-tight sm:text-4xl">Our story</h2>
-          <div className="mt-6 space-y-5 text-[17px] leading-relaxed text-ink-500">
-            <p>
-              RanCoTech — short for Ranco Technology — started in {SITE.foundingYear} in {SITE.city}, Tamil Nadu, with a
-              simple idea: businesses everywhere deserve world-class digital products, built by people who genuinely care
-              about the result.
-            </p>
-            <p>
-              We began by building websites for international clients on Fiverr, where a 5.0 rating and a long list of repeat
-              customers proved what we believed: clear communication and dependable delivery matter as much as good code.
-            </p>
-            <p>
-              Today our team of developers and designers delivers websites, e-commerce stores, mobile apps and custom software
-              for clients across India, Europe, North America and Asia — with the same personal attention on every project.
-            </p>
-          </div>
+      <LabelRow label="Our story">
+        <RevealHeading className="t-h2">Clear communication and dependable delivery matter as much as good code</RevealHeading>
+        <div className="t-prose text-dim mt-8 max-w-[641px] space-y-5">
+          {story.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
         </div>
-        <div className="grid gap-5 self-start sm:grid-cols-2 lg:grid-cols-1">
-          <div className="reveal rounded-2xl border border-ink-100 p-7">
-            <IconTile icon={Target} className="!bg-accent-50 !text-accent-600 !ring-accent-100" />
-            <h3 className="mt-5 text-lg font-semibold">Our mission</h3>
-            <p className="mt-2 text-[15px] leading-relaxed text-ink-500">
-              To empower businesses worldwide by bridging the gap between bold ideas and powerful technology — delivering
-              solutions that create real, measurable impact.
-            </p>
-          </div>
-          <div className="reveal rounded-2xl border border-ink-100 p-7">
-            <IconTile icon={Eye} />
-            <h3 className="mt-5 text-lg font-semibold">Our vision</h3>
-            <p className="mt-2 text-[15px] leading-relaxed text-ink-500">
-              To become the most trusted global technology partner for growing businesses — known for quality, speed, and the
-              ability to turn ambitious ideas into reality.
-            </p>
-          </div>
-        </div>
-      </div>
-      <StatsRow className="mt-20" />
+      </LabelRow>
+      {purpose.map((item) => (
+        <LabelRow key={item.label} label={item.label}>
+          <p className="t-sub max-w-[641px]">{item.text}</p>
+        </LabelRow>
+      ))}
     </Section>
 
-    <Section tone="muted">
-      <SectionHeader eyebrow="What we value" title="How we work with every client" />
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {values.map((value) => (
-          <div key={value.title} className="reveal rounded-2xl border border-ink-100 bg-white p-7">
-            <h3 className="text-lg font-semibold">{value.title}</h3>
-            <p className="mt-2 text-[15px] leading-relaxed text-ink-500">{value.text}</p>
-          </div>
+    <Section tone="soft">
+      <SplitHeading label="What we value" title="How we work with every client" />
+      <CardGrid className="mt-16 lg:mt-24">
+        {values.map((v) => (
+          <BenefitCard key={v.title} title={v.title} text={v.text} />
         ))}
-      </div>
+      </CardGrid>
     </Section>
 
     <Section>
-      <SectionHeader eyebrow="Technology" title="Modern, proven technology" lead="We pick the right tools for each project — never the other way round." />
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <SplitHeading label="Technology" title="Modern, proven technology" text="We pick the right tools for each project — never the other way round." />
+      <div className="mt-16 lg:mt-24">
         {stack.map(({ group, items }) => (
-          <div key={group} className="reveal rounded-2xl border border-ink-100 p-7">
-            <h3 className="text-base font-semibold">{group}</h3>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {items.map((item) => (
-                <li key={item} className="rounded-full bg-ink-50 px-3 py-1 text-sm text-ink-700 ring-1 ring-inset ring-ink-100">{item}</li>
-              ))}
-            </ul>
+          <div key={group} className="reveal grid grid-cols-1 gap-4 border-t border-line py-6 last:border-b md:grid-cols-12 md:gap-x-8">
+            <h3 className="t-h4 md:col-span-4">{group}</h3>
+            <TagList items={items} className="md:col-span-8 md:col-start-5" />
           </div>
         ))}
       </div>
     </Section>
 
-    <Section tone="muted">
-      <SectionHeader eyebrow="Our process" title="How a project comes together" />
-      <ProcessSteps />
+    <Section pad="none" className="pb-16 lg:pb-24">
+      <div className="reveal lg:ml-auto lg:w-3/4">
+        <MediaFrame id="ABOUT-MEDIA" />
+      </div>
     </Section>
+
+    <StatsSection tone="soft" />
+
+    <ProcessSection label="Our process" title="How a project comes together" />
 
     <CtaBand title="Let’s build something great together" />
   </>

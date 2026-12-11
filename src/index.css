@@ -1,36 +1,59 @@
 @import "tailwindcss";
 
+/*
+ * RancoTech design tokens.
+ * Layout, type scale, spacing and behaviour follow docs/RancoTech_Complete_Website_UI_UX_Design_Reference.md.
+ * Brand: primary teal #0D5F53 (brand-700), secondary orange #FF6F00 (accent-500).
+ */
 @theme {
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Brand teal (#0D5F53 = brand-700) */
+  /* Primary: brand teal */
   --color-brand-50: #eef8f5;
   --color-brand-100: #d6eee7;
-  --color-brand-200: #aedcd0;
   --color-brand-300: #7cc3b3;
-  --color-brand-400: #46a28f;
-  --color-brand-500: #238573;
-  --color-brand-600: #136c5e;
   --color-brand-700: #0d5f53;
-  --color-brand-800: #0c4a42;
   --color-brand-900: #0a3a34;
   --color-brand-950: #05211e;
 
-  /* Accent orange (#FF6F00) — used sparingly for primary calls to action */
+  /* Secondary: accent orange */
   --color-accent-50: #fff5ec;
   --color-accent-100: #ffe6d1;
   --color-accent-500: #ff6f00;
-  --color-accent-600: #e86200;
   --color-accent-700: #c25200;
 
-  /* Neutral ink */
-  --color-ink-900: #0f1f1c;
-  --color-ink-700: #33433f;
-  --color-ink-500: #5f6f6b;
-  --color-ink-300: #a9b5b2;
-  --color-ink-200: #d9e1df;
-  --color-ink-100: #edf1f0;
-  --color-ink-50: #f6f8f7;
+  /* Neutrals (reference section 5.1) */
+  --color-ink: #161616;
+  --color-muted: #7a7579;
+  --color-solid: #000000;
+  --color-line: rgb(0 0 0 / 0.15);
+  --color-line-dark: rgb(255 255 255 / 0.1);
+  --color-surface-1: #fbfbfb;
+  --color-surface-2: #f5f5f5;
+  --color-surface-3: #f2f2f2;
+  --color-surface-warm: #faf9f9;
+  --color-surface-dark: #211e20;
+  --color-placeholder: #e8e8e8;
+  --color-placeholder-dark: #302e2f;
+
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+}
+
+:root {
+  --container: 1440px;
+  --gutter: 16px;
+  --header-h: 64px;
+}
+
+@media (min-width: 768px) {
+  :root { --gutter: 32px; }
+}
+
+@media (min-width: 1024px) {
+  :root { --gutter: 64px; --header-h: 80px; }
 }
 
 @layer base {
@@ -40,11 +63,12 @@
   }
 
   body {
-    @apply bg-white font-sans text-ink-700 antialiased;
+    @apply bg-white font-sans text-ink antialiased;
+    font-size: 16px;
+    line-height: 1.25;
   }
 
   h1, h2, h3, h4 {
-    @apply text-ink-900 tracking-tight;
     text-wrap: balance;
   }
 
@@ -52,8 +76,10 @@
     @apply bg-brand-100 text-brand-900;
   }
 
+  /* Reference: 3px ring at 50% */
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-brand-500;
+    outline: 3px solid rgb(13 95 83 / 0.5);
+    outline-offset: 2px;
   }
 
   summary::-webkit-details-marker {
@@ -61,17 +87,191 @@
   }
 }
 
-/* Scroll-in reveal. Content stays visible without JS (the .js class is set by an inline script). */
-@media (prefers-reduced-motion: no-preference) {
-  .js .reveal {
-    opacity: 0;
-    transform: translateY(16px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
+@layer components {
+  /* One container: logo, headlines and footer share this left edge */
+  .shell {
+    width: min(var(--container), 100% - 2 * var(--gutter));
+    margin-inline: auto;
   }
 
+  .section { padding-block: 64px; }
+  .section-compact { padding-block: 48px; }
+
+  @media (min-width: 1024px) {
+    .section { padding-block: 96px; }
+    .section-compact { padding-block: 64px; }
+  }
+
+  /* Type scale (reference section 6): stepped at 1024 */
+  .t-display, .t-h1, .t-h1-article, .t-numeral, .t-h2-lg, .t-h2, .t-h3, .t-h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+  .t-display { font-size: 43px; line-height: 1; letter-spacing: -1px; }
+  .t-h1 { font-size: 43px; line-height: 1; letter-spacing: -1px; }
+  .t-h1-article { font-size: 40px; line-height: 1; letter-spacing: -0.5px; }
+  .t-numeral { font-size: 41px; line-height: 1; letter-spacing: -1px; }
+  .t-h2-lg { font-size: 34px; line-height: 1.05; letter-spacing: -0.5px; }
+  .t-h2 { font-size: 27px; line-height: 1.1; letter-spacing: -0.5px; }
+  .t-h3 { font-size: 24px; line-height: 1.1; }
+  .t-h4 { font-size: 20px; line-height: 1.2; font-weight: 600; }
+  .t-sub { font-size: 20px; line-height: 1.2; font-weight: 500; }
+  .t-lead { font-size: 16px; line-height: 1.35; letter-spacing: -0.2px; color: color-mix(in oklab, currentColor 60%, transparent); }
+  .t-body-l { font-size: 15px; line-height: 1.35; font-weight: 500; letter-spacing: -0.2px; }
+  .t-body { font-size: 15px; line-height: 1.35; font-weight: 500; }
+  .t-prose { font-size: 16px; line-height: 1.6; }
+  .t-small { font-size: 12px; line-height: 18px; }
+  .t-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  @media (min-width: 1024px) {
+    .t-display { font-size: 99px; line-height: 99px; }
+    .t-h1 { font-size: 72px; line-height: 72px; }
+    .t-h1-article { font-size: 64px; line-height: 64px; }
+    .t-numeral { font-size: 72px; line-height: 72px; }
+    .t-h2-lg { font-size: 55px; line-height: 55px; }
+    .t-h2 { font-size: 41px; line-height: 45px; }
+    .t-h3 { font-size: 34px; line-height: 37px; }
+    .t-h4 { font-size: 28px; line-height: 30px; }
+    .t-sub { font-size: 24px; line-height: 26px; }
+    .t-lead { font-size: 21px; line-height: 27px; letter-spacing: -0.5px; }
+    .t-body-l { font-size: 18px; line-height: 21px; letter-spacing: -0.5px; }
+    .t-body { font-size: 16px; line-height: 20px; }
+    .t-prose { font-size: 18px; line-height: 1.55; }
+  }
+
+  /* Secondary text that adapts to light and dark surfaces (60% of the current colour) */
+  .text-dim { color: color-mix(in oklab, currentColor 60%, transparent); }
+  .border-hair { border-color: color-mix(in oklab, currentColor 15%, transparent); }
+
+  /* Pill buttons (reference sections 12–13) */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 40px;
+    padding-inline: 18px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 14px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: background-color 250ms var(--ease-standard), color 250ms var(--ease-standard), border-color 250ms var(--ease-standard);
+  }
+  .pill-sm { height: 32px; padding-inline: 14px; font-size: 12px; }
+
+  /* Section pills: solid inverts to white with a black outline */
+  .pill-solid { background: var(--color-solid); border-color: var(--color-solid); color: #fff; }
+  .pill-solid:hover { background: #fff; color: var(--color-solid); }
+  .pill-outline { background: transparent; border-color: var(--color-solid); color: var(--color-solid); }
+  .pill-outline:hover { background: var(--color-solid); color: #fff; }
+
+  /* Header pills and pills on colour: hover fills with the brand accent */
+  .pill-accent-hover:hover { background: var(--color-accent-500); border-color: var(--color-accent-500); color: var(--color-solid); }
+
+  /* On dark surfaces */
+  .pill-light { background: #fff; border-color: #fff; color: var(--color-solid); }
+  .pill-light:hover { background: var(--color-accent-500); border-color: var(--color-accent-500); }
+  .pill-ghost-light { background: transparent; border-color: rgb(255 255 255 / 0.6); color: #fff; }
+  .pill-ghost-light:hover { background: #fff; border-color: #fff; color: var(--color-solid); }
+
+  /* Text link with an arrow that shifts on hover */
+  .arrow-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .arrow-link svg { transition: transform 200ms var(--ease-standard); }
+  .arrow-link:hover svg, .group:hover .arrow-link svg { transform: translateX(3px); }
+
+  /* Media slots: ratio set before content loads */
+  .media {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    aspect-ratio: var(--ar-m, var(--ar));
+    background: var(--color-placeholder);
+  }
+  @media (min-width: 768px) {
+    .media { aspect-ratio: var(--ar); }
+  }
+  .media > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .media-zoom > img { transition: transform 300ms var(--ease-standard); }
+  .group:hover .media-zoom > img { transform: scale(1.03); }
+}
+
+/* ---------- Motion (reference section 15). Content stays visible without JS. ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Listing enter: opacity 0, y 8 → 1, 0 */
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out);
+  }
   .js .reveal.is-visible {
     opacity: 1;
     transform: none;
+  }
+
+  /* Word reveal on large headings */
+  .js .reveal-words .w {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+  .js .reveal-words .w > span {
+    display: inline-block;
+    transform: translateY(105%);
+    transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: calc(var(--i, 0) * 40ms);
+  }
+  .js .reveal-words.is-visible .w > span {
+    transform: none;
+  }
+
+  /* Hero demo rows appear once, 400 ms each with a 150 ms stagger */
+  .js .demo-row {
+    animation: demo-row-in 400ms var(--ease-out) both;
+    animation-delay: calc(500ms + var(--i, 0) * 150ms);
+  }
+
+  /* Carousel progress bar; its animationend advances the slide */
+  .progress-run {
+    animation: progress-fill var(--progress-duration, 7s) linear both;
+  }
+  .progress-paused {
+    animation-play-state: paused;
+  }
+
+  /* Accordion height animation where supported */
+  .accordion {
+    interpolate-size: allow-keywords;
+  }
+  .accordion::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size 250ms var(--ease-standard), content-visibility 250ms allow-discrete;
+  }
+  .accordion[open]::details-content {
+    block-size: auto;
   }
 }
 
@@ -79,21 +279,23 @@
   html {
     scroll-behavior: auto;
   }
-}
-
-@keyframes logo-scroll {
-  to {
-    transform: translateX(-50%);
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  /* No autoplay: the progress bar shows as full and the carousel waits for the visitor */
+  .progress-run {
+    animation: none;
+    width: 100%;
   }
 }
 
-.animate-logo-scroll {
-  animation: logo-scroll 40s linear infinite;
+@keyframes demo-row-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
 }
 
-.bg-grid {
-  background-image:
-    linear-gradient(to right, rgb(13 95 83 / 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(13 95 83 / 0.06) 1px, transparent 1px);
-  background-size: 48px 48px;
+@keyframes progress-fill {
+  from { width: 0; }
+  to { width: 100%; }
 }

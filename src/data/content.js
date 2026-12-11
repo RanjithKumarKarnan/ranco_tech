@@ -48,7 +48,37 @@ export const projects = [
 
 export const getProjects = (ids) => projects.filter((p) => ids.includes(p.id));
 
-export const clientLogos = [1, 2, 3, 4, 5, 6, 7, 8].map((i) => `/clients/client${i}.webp`);
+// Client logo files in public/clients with their intrinsic sizes (prevents layout shift).
+// name is set only where the client is known (client1's artwork reads "Bharath First School"); others use generic alt text.
+export const clientLogos = [
+  { src: '/clients/client1.webp', w: 160, h: 160, name: 'Bharath First School' },
+  { src: '/clients/client2.webp', w: 168, h: 160, name: null },
+  { src: '/clients/client3.webp', w: 193, h: 160, name: null },
+  { src: '/clients/client4.webp', w: 160, h: 160, name: null },
+  { src: '/clients/client5.webp', w: 160, h: 160, name: null },
+  { src: '/clients/client6.webp', w: 160, h: 160, name: null },
+  { src: '/clients/client7.webp', w: 160, h: 160, name: null },
+  { src: '/clients/client8.webp', w: 160, h: 160, name: null },
+];
+
+// Shown in place of the headline numbers (src/data/site.js) until they are verified: facts anyone can check on this site
+export const trackRecord = [
+  { key: 'live', label: 'Live work', caption: 'Sites you can visit', text: 'Every project on our work page links to the live website, so you can judge the work yourself.' },
+  { key: 'reach', label: 'Clients', caption: 'India and abroad', text: 'From a school in Perambalur to a repair service in the Netherlands.' },
+  { key: 'scope', label: 'Delivery', caption: 'Timelines in writing', text: 'Scope, timeline and quote are agreed in writing before development starts.' },
+  { key: 'contact', label: 'Communication', caption: 'Direct contact', text: 'Email, WhatsApp and video calls, worked around your time zone.' },
+];
+
+// "Standards we work to": how projects are built. 'practice' = part of the documented process and service scope;
+// 'objective' = what we aim for, not a verified achievement. No certifications are claimed here.
+export const engineeringPractices = [
+  { key: 'security', title: 'Secure development', status: 'practice', text: 'HTTPS by default, secure authentication on APIs and security monitoring on maintenance plans.' },
+  { key: 'quality', title: 'Code quality', status: 'practice', text: 'Clean, maintainable code, with progress you review at every stage.' },
+  { key: 'responsive', title: 'Responsive engineering', status: 'practice', text: 'Layouts built for phones, tablets and desktops, and tested across devices and browsers.' },
+  { key: 'performance', title: 'Performance', status: 'practice', text: 'Fast load times, part of the SEO foundations in every website we build.' },
+  { key: 'accessibility', title: 'Accessibility', status: 'objective', text: 'We aim for keyboard-friendly, readable interfaces with clear contrast in every design.' },
+  { key: 'reliability', title: 'Testing & reliability', status: 'practice', text: 'Testing before launch, then backups, updates and uptime monitoring on maintenance plans.' },
+];
 
 export const testimonials = [
   { name: 'Robert Nicholl', country: 'United States', text: 'Excellent collaborative style and easy communication. Very amenable and willing to drive the solution. Initiated design improvements and insisted on quality. Got it done extremely fast.' },
@@ -86,7 +116,7 @@ export const faqs = [
   },
   {
     q: 'Do you work with clients outside India?',
-    a: 'Yes. We have delivered projects for clients in more than 11 countries, including the United States, the United Kingdom, Germany, the Netherlands and Singapore. We communicate by email, WhatsApp and video calls and work around your time zone.',
+    a: 'Yes. We work with clients in India and abroad — our published work includes a repair service in the Netherlands. We communicate by email, WhatsApp and video calls and work around your time zone.',
   },
   {
     q: 'What is your development process?',
@@ -110,6 +140,6 @@ export const faqs = [
   },
   {
     q: 'How do I get started?',
-    a: 'Fill in the contact form or message us on WhatsApp with a short description of your project. We typically reply within 2 hours on business days with next steps.',
+    a: 'Fill in the contact form or message us on WhatsApp with a short description of your project. We reply with next steps during business hours, Monday to Saturday (IST).',
   },
 ];

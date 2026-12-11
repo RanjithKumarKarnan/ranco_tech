@@ -8,9 +8,9 @@ const FloatingButtons = () => (
     rel="noopener noreferrer"
     title="Chat on WhatsApp"
     aria-label="Chat with RanCoTech on WhatsApp"
-    className="fixed right-5 bottom-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/15 transition-transform duration-200 hover:scale-105"
+    className="fixed right-4 bottom-4 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white transition-transform duration-200 hover:scale-105 lg:right-8 lg:bottom-8"
   >
-    <FaWhatsapp size={28} aria-hidden="true" />
+    <FaWhatsapp size={24} aria-hidden="true" />
   </a>
 );
 

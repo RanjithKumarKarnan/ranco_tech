@@ -1,32 +1,25 @@
-import { PageHero, Section } from '../components/ui';
-import { CtaBand, StatsRow, TestimonialCard } from '../components/sections';
-import { testimonials } from '../data/content';
+import { ArrowUpRight } from 'lucide-react';
+import { Button, PageHero } from '../components/ui';
+import { CtaBand, StatsSection, TestimonialsSection } from '../components/sections';
 import { SITE } from '../data/site';
 
 const TestimonialsPage = () => (
   <>
     <PageHero
+      tone="brand-pale"
       breadcrumbs={[{ label: 'Reviews' }]}
-      eyebrow="Client reviews"
       title="What our clients say"
-      lead="Feedback from clients in the United States, United Kingdom, Germany, the Netherlands, Singapore and beyond."
+      lead="Read client feedback on our public Fiverr profile, visit the websites we’ve built, and check our track record before you hire us."
+      actions={
+        <Button href={SITE.socials.fiverr}>
+          Reviews on Fiverr <ArrowUpRight size={16} aria-hidden="true" />
+        </Button>
+      }
     />
 
-    <Section>
-      <StatsRow className="mb-16" />
-      <div className="columns-1 gap-6 md:columns-2 lg:columns-3 [&>*]:mb-6 [&>*]:break-inside-avoid">
-        {testimonials.map((t) => (
-          <TestimonialCard key={t.name} testimonial={t} />
-        ))}
-      </div>
-      <p className="mt-6 text-center text-sm text-ink-500">
-        See more reviews on our{' '}
-        <a href={SITE.socials.fiverr} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-700 underline">
-          Fiverr profile
-        </a>
-        .
-      </p>
-    </Section>
+    <TestimonialsSection limit={Infinity} title="Check our work for yourself" linkToAll={false} />
+
+    <StatsSection />
 
     <CtaBand title="Become our next success story" />
   </>
