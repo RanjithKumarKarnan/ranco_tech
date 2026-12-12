@@ -1,0 +1,76 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden}
+body{font-family:'Instrument Sans',system-ui,sans-serif;color:#161616;-webkit-font-smoothing:antialiased;font-size:13px;line-height:1.35}
+.stage{position:relative;width:100vw;height:100vh;overflow:hidden}
+.abs{position:absolute}
+.disp{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.02}
+.mono{font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:9.5px;font-weight:500}
+.card{background:#FBFAF9;border:1px solid rgba(22,22,22,.12);border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px -12px rgba(8,59,52,.22)}
+.card.white{background:#fff}
+.card.dark{background:#161616;color:#F4F2EF;border-color:rgba(255,255,255,.08)}
+.card.teal{background:#0D5F53;color:#fff;border-color:rgba(255,255,255,.12)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:1px solid rgba(22,22,22,.12)}
+.dark .hd,.teal .hd{border-color:rgba(255,255,255,.1)}
+.t{font-weight:600;font-size:13px}
+.s{color:#6F6A6D;font-size:11.5px}
+.dark .s,.teal .s{color:rgba(244,242,239,.62)}
+.row{display:flex;align-items:center;gap:8px}
+.col{display:flex;flex-direction:column}
+.pill{display:inline-flex;align-items:center;gap:5px;height:20px;padding:0 8px;border:1px solid rgba(22,22,22,.12);border-radius:999px;font-family:'DM Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;background:#fff}
+.dark .pill,.teal .pill{background:transparent;border-color:rgba(255,255,255,.22);color:#F4F2EF}
+.pill.ok{color:#0D5F53;border-color:rgba(13,95,83,.35);background:#E6F1EE}
+.pill.solid{background:#161616;color:#fff;border-color:#161616}
+.pill.accent{color:#B84F00;border-color:rgba(255,111,0,.45);background:#FFF1E6}
+.dot{width:7px;height:7px;border-radius:50%;background:#0D5F53;flex:none}
+.dot.o{background:#FF6F00}
+.dot.g{background:#CFCBC6}
+.ico{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:7px;background:#E6F1EE;color:#0D5F53;flex:none}
+.dark .ico{background:rgba(255,255,255,.08);color:#9FD3C7}
+.chk{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:#0D5F53;color:#fff;flex:none}
+.chk.off{background:transparent;border:1.5px solid #CFCBC6}
+.li{display:flex;align-items:center;gap:9px;padding:8px 12px;border-bottom:1px solid rgba(22,22,22,.12)}
+.li:last-child{border-bottom:0}
+.dark .li{border-color:rgba(255,255,255,.08)}
+.sk{height:6px;border-radius:3px;background:#E4E0DB}
+.dark .sk{background:rgba(255,255,255,.12)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:26px;padding:0 12px;border-radius:999px;background:#161616;color:#fff;font-family:'DM Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:.05em}
+.btn.t2{background:#0D5F53}
+.btn.ol{background:transparent;color:#161616;border:1px solid #161616}
+.chrome{display:flex;align-items:center;gap:5px;padding:8px 10px;border-bottom:1px solid rgba(22,22,22,.12)}
+.chrome i{width:7px;height:7px;border-radius:50%;background:#DCD7D1;display:block}
+.url{margin-left:8px;flex:1;height:16px;border-radius:999px;background:#F1EEEA;font-family:'DM Mono',monospace;font-size:8.5px;color:#6F6A6D;display:flex;align-items:center;padding:0 8px}
+.phone{background:#161616;border-radius:26px;padding:6px;box-shadow:0 18px 40px -16px rgba(8,59,52,.45)}
+.phone .scr{background:#FBFAF9;border-radius:21px;overflow:hidden;height:100%;position:relative}
+.notch{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:54px;height:14px;border-radius:9px;background:#161616;z-index:2}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:4px 4px}
+
+body{width:609px;height:456px;background:#F3EFEA}
+</style></head><body><div class="stage">
+<div class="phone abs" style="left:70px;top:36px;width:170px;height:350px"><div class="scr"><span class="notch"></span><div style="padding:28px 12px 0"><div class="mono" style="font-size:7.5px;color:#6F6A6D">Tue, 12 Dec</div><div class="disp" style="font-size:17px;margin-top:4px">Book a visit</div>
+<div style="margin-top:12px;display:grid;grid-template-columns:repeat(5,1fr);gap:4px"><div style="border-radius:7px;padding:6px 0;text-align:center;font-size:8px;background:#fff;border:1px solid rgba(22,22,22,.12)">Mon</div><div style="border-radius:7px;padding:6px 0;text-align:center;font-size:8px;background:#0D5F53;color:#fff">Tue</div><div style="border-radius:7px;padding:6px 0;text-align:center;font-size:8px;background:#fff;border:1px solid rgba(22,22,22,.12)">Wed</div><div style="border-radius:7px;padding:6px 0;text-align:center;font-size:8px;background:#fff;border:1px solid rgba(22,22,22,.12)">Thu</div><div style="border-radius:7px;padding:6px 0;text-align:center;font-size:8px;background:#fff;border:1px solid rgba(22,22,22,.12)">Fri</div></div>
+<div class="mono" style="font-size:7.5px;margin-top:14px;color:#6F6A6D">Available</div>
+<div style="margin-top:6px;border-radius:8px;padding:8px 9px;font-size:10px;display:flex;justify-content:space-between;background:#fff;border:1px solid rgba(22,22,22,.12)"><span>09:30</span><span class="s" style="font-size:8.5px">30 min</span></div><div style="margin-top:6px;border-radius:8px;padding:8px 9px;font-size:10px;display:flex;justify-content:space-between;background:#fff;border:1px solid rgba(22,22,22,.12)"><span>11:00</span><span class="s" style="font-size:8.5px">30 min</span></div><div style="margin-top:6px;border-radius:8px;padding:8px 9px;font-size:10px;display:flex;justify-content:space-between;border:1.5px solid #0D5F53;background:#E6F1EE"><span>14:30</span><span class="s" style="font-size:8.5px">30 min</span></div><div style="margin-top:6px;border-radius:8px;padding:8px 9px;font-size:10px;display:flex;justify-content:space-between;background:#fff;border:1px solid rgba(22,22,22,.12)"><span>16:00</span><span class="s" style="font-size:8.5px">30 min</span></div>
+<div class="btn" style="width:100%;margin-top:12px;height:26px">Confirm</div></div></div></div>
+<div class="phone abs" style="left:258px;top:66px;width:160px;height:330px"><div class="scr"><span class="notch"></span><div style="padding:28px 12px 0"><div class="row"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg><span class="t" style="font-size:11px">Order</span></div>
+<div style="margin-top:12px;border-radius:10px;background:#E6F1EE;height:96px;position:relative;overflow:hidden"><svg class="abs" style="inset:0" viewBox="0 0 136 96" preserveAspectRatio="none"><path d="M12 70 C 40 70, 40 30, 70 34 S 110 20, 124 18" fill="none" stroke="#0D5F53" stroke-width="2" stroke-dasharray="4 3"/><circle cx="124" cy="18" r="4" fill="#FF6F00"/><circle cx="12" cy="70" r="3.5" fill="#0D5F53"/></svg><div class="abs col" style="left:12px;bottom:8px"><div class="mono" style="font-size:7px;color:#0D5F53">Status</div><div class="t" style="font-size:12px">On the way</div></div></div>
+<div class="row" style="margin-top:10px;font-size:10px"><span class="chk" style="width:13px;height:13px"><svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>Order placed</div><div class="row" style="margin-top:10px;font-size:10px"><span class="chk" style="width:13px;height:13px"><svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>Packed</div><div class="row" style="margin-top:10px;font-size:10px"><span class="chk off" style="width:13px;height:13px"></span>Out for delivery</div>
+<div style="margin-top:14px;display:flex;gap:6px"><span class="pill">Push alerts</span><span class="pill">Maps</span></div></div></div></div>
+<div class="card abs" style="right:22px;top:60px;width:170px">
+<div class="hd"><span class="mono">Release plan</span><span class="pill ok">Flutter</span></div>
+
+<div class="li"><span class="chk"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>
+
+<div class="col" style="flex:1;min-width:0"><span class="t" style="font-size:12px">Screens in Figma</span></div></div>
+<div class="li"><span class="chk"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>
+
+<div class="col" style="flex:1;min-width:0"><span class="t" style="font-size:12px">API & admin panel</span></div></div>
+<div class="li"><span class="chk off"></span>
+
+<div class="col" style="flex:1;min-width:0"><span class="t" style="font-size:12px">Device testing</span></div></div>
+<div class="li"><span class="chk off"></span>
+
+<div class="col" style="flex:1;min-width:0"><span class="t" style="font-size:12px">Store submission</span></div></div>
+<div class="row" style="padding:10px 12px;border-top:1px solid rgba(22,22,22,.12)"><span class="pill">iOS</span><span class="pill">Android</span></div></div></div></body></html>

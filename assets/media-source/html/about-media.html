@@ -1,0 +1,84 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden}
+body{font-family:'Instrument Sans',system-ui,sans-serif;color:#161616;-webkit-font-smoothing:antialiased;font-size:13px;line-height:1.35}
+.stage{position:relative;width:100vw;height:100vh;overflow:hidden}
+.abs{position:absolute}
+.disp{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.02}
+.mono{font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:9.5px;font-weight:500}
+.card{background:#FBFAF9;border:1px solid rgba(22,22,22,.12);border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px -12px rgba(8,59,52,.22)}
+.card.white{background:#fff}
+.card.dark{background:#161616;color:#F4F2EF;border-color:rgba(255,255,255,.08)}
+.card.teal{background:#0D5F53;color:#fff;border-color:rgba(255,255,255,.12)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:1px solid rgba(22,22,22,.12)}
+.dark .hd,.teal .hd{border-color:rgba(255,255,255,.1)}
+.t{font-weight:600;font-size:13px}
+.s{color:#6F6A6D;font-size:11.5px}
+.dark .s,.teal .s{color:rgba(244,242,239,.62)}
+.row{display:flex;align-items:center;gap:8px}
+.col{display:flex;flex-direction:column}
+.pill{display:inline-flex;align-items:center;gap:5px;height:20px;padding:0 8px;border:1px solid rgba(22,22,22,.12);border-radius:999px;font-family:'DM Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;background:#fff}
+.dark .pill,.teal .pill{background:transparent;border-color:rgba(255,255,255,.22);color:#F4F2EF}
+.pill.ok{color:#0D5F53;border-color:rgba(13,95,83,.35);background:#E6F1EE}
+.pill.solid{background:#161616;color:#fff;border-color:#161616}
+.pill.accent{color:#B84F00;border-color:rgba(255,111,0,.45);background:#FFF1E6}
+.dot{width:7px;height:7px;border-radius:50%;background:#0D5F53;flex:none}
+.dot.o{background:#FF6F00}
+.dot.g{background:#CFCBC6}
+.ico{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:7px;background:#E6F1EE;color:#0D5F53;flex:none}
+.dark .ico{background:rgba(255,255,255,.08);color:#9FD3C7}
+.chk{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:#0D5F53;color:#fff;flex:none}
+.chk.off{background:transparent;border:1.5px solid #CFCBC6}
+.li{display:flex;align-items:center;gap:9px;padding:8px 12px;border-bottom:1px solid rgba(22,22,22,.12)}
+.li:last-child{border-bottom:0}
+.dark .li{border-color:rgba(255,255,255,.08)}
+.sk{height:6px;border-radius:3px;background:#E4E0DB}
+.dark .sk{background:rgba(255,255,255,.12)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:26px;padding:0 12px;border-radius:999px;background:#161616;color:#fff;font-family:'DM Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:.05em}
+.btn.t2{background:#0D5F53}
+.btn.ol{background:transparent;color:#161616;border:1px solid #161616}
+.chrome{display:flex;align-items:center;gap:5px;padding:8px 10px;border-bottom:1px solid rgba(22,22,22,.12)}
+.chrome i{width:7px;height:7px;border-radius:50%;background:#DCD7D1;display:block}
+.url{margin-left:8px;flex:1;height:16px;border-radius:999px;background:#F1EEEA;font-family:'DM Mono',monospace;font-size:8.5px;color:#6F6A6D;display:flex;align-items:center;padding:0 8px}
+.phone{background:#161616;border-radius:26px;padding:6px;box-shadow:0 18px 40px -16px rgba(8,59,52,.45)}
+.phone .scr{background:#FBFAF9;border-radius:21px;overflow:hidden;height:100%;position:relative}
+.notch{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:54px;height:14px;border-radius:9px;background:#161616;z-index:2}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:4px 4px}
+
+body{width:933px;height:700px;background:#E6F1EE}
+
+.laptop{position:absolute}
+.laptop .lid{background:#1B1A1A;border-radius:14px 14px 4px 4px;padding:10px 10px 12px;box-shadow:0 30px 60px -28px rgba(8,59,52,.55)}
+.laptop .lid .scr{background:#fff;border-radius:4px;overflow:hidden;height:100%}
+.laptop .base{height:14px;margin:0 -7%;background:linear-gradient(#D9D5CF,#B9B4AD);border-radius:0 0 14px 14px;position:relative}
+.laptop .base:after{content:'';position:absolute;left:42%;right:42%;top:0;height:5px;background:#A9A49D;border-radius:0 0 6px 6px}
+.frost{background:rgba(255,255,255,.58);backdrop-filter:blur(18px) saturate(1.1);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.75);border-radius:16px;box-shadow:0 24px 60px -30px rgba(8,59,52,.45)}
+.blob{position:absolute;border-radius:50%;filter:blur(2px)}
+.paper{position:absolute;background:#FFFEFC;border-radius:4px;box-shadow:0 1px 1px rgba(0,0,0,.06),0 18px 36px -18px rgba(0,0,0,.35)}
+.sticky{position:absolute;padding:12px;border-radius:3px;font-size:12px;line-height:1.3;box-shadow:0 10px 20px -12px rgba(0,0,0,.35)}
+</style></head><body><div class="stage">
+<div class="grain"></div>
+<div class="card white abs" style="left:64px;top:96px;width:500px;overflow:hidden">
+<div class="hd"><span class="t">Weekly project check-in</span><span class="row" style="gap:6px;font-size:11px;color:#6F6A6D"><span class="dot o"></span>Video call</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px">
+<div style="height:132px;border-radius:10px;background:linear-gradient(160deg,#F1EFEC,#E2DED8);position:relative"><div style="position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:#3E3C3D;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:14px">You</div><span class="pill" style="position:absolute;left:8px;bottom:8px">Project owner</span></div><div style="height:132px;border-radius:10px;background:linear-gradient(160deg,#F1EFEC,#E2DED8);position:relative"><div style="position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:#0D5F53;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:14px">D</div><span class="pill" style="position:absolute;left:8px;bottom:8px">Designer</span></div><div style="height:132px;border-radius:10px;background:linear-gradient(160deg,#F1EFEC,#E2DED8);position:relative"><div style="position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:#5B6E6A;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:14px">DV</div><span class="pill" style="position:absolute;left:8px;bottom:8px">Developer</span></div><div style="height:132px;border-radius:10px;background:linear-gradient(160deg,#F1EFEC,#E2DED8);position:relative"><div style="position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:#7A7579;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:14px">PM</div><span class="pill" style="position:absolute;left:8px;bottom:8px">Project lead</span></div></div>
+<div class="row" style="justify-content:center;gap:10px;padding:0 0 14px"><span style="width:32px;height:32px;border-radius:50%;border:1px solid rgba(22,22,22,.12);display:flex;align-items:center;justify-content:center"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mic" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" x2="12" y1="19" y2="22"></line></svg></span><span style="width:32px;height:32px;border-radius:50%;border:1px solid rgba(22,22,22,.12);display:flex;align-items:center;justify-content:center"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-video" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"></path><rect x="2" y="6" width="14" height="12" rx="2"></rect></svg></span><span style="width:32px;height:32px;border-radius:50%;border:1px solid rgba(22,22,22,.12);display:flex;align-items:center;justify-content:center"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-monitor-up" aria-hidden="true"><path d="m9 10 3-3 3 3"></path><path d="M12 13V7"></path><rect width="20" height="14" x="2" y="3" rx="2"></rect><path d="M12 17v4"></path><path d="M8 21h8"></path></svg></span><span style="width:32px;height:32px;border-radius:50%;border:1px solid rgba(22,22,22,.12);display:flex;align-items:center;justify-content:center"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-square" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span><span style="width:32px;height:32px;border-radius:50%;background:#D93025;color:#fff;display:flex;align-items:center;justify-content:center"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone-off" aria-hidden="true"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"></path><line x1="22" x2="2" y1="2" y2="22"></line></svg></span></div></div>
+<div class="card abs" style="left:520px;top:150px;width:350px">
+<div class="hd"><span class="mono">Agenda</span><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0D5F53" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-list-checks" aria-hidden="true"><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path><path d="M13 6h8"></path><path d="M13 12h8"></path><path d="M13 18h8"></path></svg></div>
+
+<div class="li"><span class="chk"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>
+
+<div class="col" style="flex:1;min-width:0"><span class="t" style="font-size:12px">Review the new home page design</span></div></div>
+<div class="li"><span class="chk"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>
+
+<div class="col" style="flex:1;min-width:0"><span class="t" style="font-size:12px">Agree the launch checklist</span></div></div>
+<div class="li"><span class="chk off"></span>
+
+<div class="col" style="flex:1;min-width:0"><span class="t" style="font-size:12px">Next: content for the services pages</span></div></div></div>
+<div class="card dark abs" style="left:520px;top:372px;width:350px;padding:16px">
+<div class="mono" style="color:#9FD3C7">Timeline</div>
+<div class="row" style="margin-top:14px;gap:0"><div class="col" style="flex:1;gap:7px"><div style="height:6px;border-radius:3px;margin-right:4px;background:#9FD3C7"></div><span style="font-size:11px;">Discover</span></div><div class="col" style="flex:1;gap:7px"><div style="height:6px;border-radius:3px;margin-right:4px;background:#9FD3C7"></div><span style="font-size:11px;">Design</span></div><div class="col" style="flex:1;gap:7px"><div style="height:6px;border-radius:3px;margin-right:4px;background:rgba(159,211,199,.45)"></div><span style="font-size:11px;">Build</span></div><div class="col" style="flex:1;gap:7px"><div style="height:6px;border-radius:3px;margin-right:4px;background:rgba(255,255,255,.15)"></div><span style="font-size:11px;opacity:.6">Launch</span></div></div>
+<div class="row" style="margin-top:14px;font-size:11.5px;color:rgba(244,242,239,.75)"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>Updates on WhatsApp after every milestone</div></div>
+<div class="sticky" style="left:560px;top:560px;width:250px;background:#FFFEFC;transform:rotate(-2deg);font-size:13px"><span class="mono" style="font-size:8px;color:#0D5F53">Decision</span><br>Launch after the content review</div></div></body></html>

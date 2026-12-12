@@ -1,0 +1,79 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden}
+body{font-family:'Instrument Sans',system-ui,sans-serif;color:#161616;-webkit-font-smoothing:antialiased;font-size:13px;line-height:1.35}
+.stage{position:relative;width:100vw;height:100vh;overflow:hidden}
+.abs{position:absolute}
+.disp{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.02}
+.mono{font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:9.5px;font-weight:500}
+.card{background:#FBFAF9;border:1px solid rgba(22,22,22,.12);border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px -12px rgba(8,59,52,.22)}
+.card.white{background:#fff}
+.card.dark{background:#161616;color:#F4F2EF;border-color:rgba(255,255,255,.08)}
+.card.teal{background:#0D5F53;color:#fff;border-color:rgba(255,255,255,.12)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:1px solid rgba(22,22,22,.12)}
+.dark .hd,.teal .hd{border-color:rgba(255,255,255,.1)}
+.t{font-weight:600;font-size:13px}
+.s{color:#6F6A6D;font-size:11.5px}
+.dark .s,.teal .s{color:rgba(244,242,239,.62)}
+.row{display:flex;align-items:center;gap:8px}
+.col{display:flex;flex-direction:column}
+.pill{display:inline-flex;align-items:center;gap:5px;height:20px;padding:0 8px;border:1px solid rgba(22,22,22,.12);border-radius:999px;font-family:'DM Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;background:#fff}
+.dark .pill,.teal .pill{background:transparent;border-color:rgba(255,255,255,.22);color:#F4F2EF}
+.pill.ok{color:#0D5F53;border-color:rgba(13,95,83,.35);background:#E6F1EE}
+.pill.solid{background:#161616;color:#fff;border-color:#161616}
+.pill.accent{color:#B84F00;border-color:rgba(255,111,0,.45);background:#FFF1E6}
+.dot{width:7px;height:7px;border-radius:50%;background:#0D5F53;flex:none}
+.dot.o{background:#FF6F00}
+.dot.g{background:#CFCBC6}
+.ico{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:7px;background:#E6F1EE;color:#0D5F53;flex:none}
+.dark .ico{background:rgba(255,255,255,.08);color:#9FD3C7}
+.chk{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:#0D5F53;color:#fff;flex:none}
+.chk.off{background:transparent;border:1.5px solid #CFCBC6}
+.li{display:flex;align-items:center;gap:9px;padding:8px 12px;border-bottom:1px solid rgba(22,22,22,.12)}
+.li:last-child{border-bottom:0}
+.dark .li{border-color:rgba(255,255,255,.08)}
+.sk{height:6px;border-radius:3px;background:#E4E0DB}
+.dark .sk{background:rgba(255,255,255,.12)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:26px;padding:0 12px;border-radius:999px;background:#161616;color:#fff;font-family:'DM Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:.05em}
+.btn.t2{background:#0D5F53}
+.btn.ol{background:transparent;color:#161616;border:1px solid #161616}
+.chrome{display:flex;align-items:center;gap:5px;padding:8px 10px;border-bottom:1px solid rgba(22,22,22,.12)}
+.chrome i{width:7px;height:7px;border-radius:50%;background:#DCD7D1;display:block}
+.url{margin-left:8px;flex:1;height:16px;border-radius:999px;background:#F1EEEA;font-family:'DM Mono',monospace;font-size:8.5px;color:#6F6A6D;display:flex;align-items:center;padding:0 8px}
+.phone{background:#161616;border-radius:26px;padding:6px;box-shadow:0 18px 40px -16px rgba(8,59,52,.45)}
+.phone .scr{background:#FBFAF9;border-radius:21px;overflow:hidden;height:100%;position:relative}
+.notch{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:54px;height:14px;border-radius:9px;background:#161616;z-index:2}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:4px 4px}
+
+body{width:965px;height:543px;background:#0A4A41}
+.lab{color:#BFE3DA}</style></head><body><div class="stage">
+<div class="grain"></div>
+<div class="abs mono lab" style="left:92px;top:42px">01 Sign in</div><div class="abs mono lab" style="left:322px;top:42px">02 Choose a service</div><div class="abs mono lab" style="left:552px;top:42px">03 Track it</div>
+<div class="phone abs" style="left:92px;top:70px;width:184px;height:430px"><div class="scr"><span class="notch"></span><div style="padding:34px 14px 0"><div style="width:36px;height:36px;border-radius:10px;background:#0D5F53"></div><div class="disp" style="font-size:19px;margin-top:14px">Welcome back</div><div class="s" style="margin-top:4px">Sign in to continue</div>
+<div style="margin-top:16px;height:30px;border:1px solid rgba(22,22,22,.12);border-radius:999px;font-size:10px;color:#6F6A6D;display:flex;align-items:center;padding:0 12px">Phone number</div>
+<div class="btn" style="width:100%;margin-top:9px;height:30px">Send code</div>
+<div class="row" style="margin-top:14px;justify-content:center;font-size:9.5px;color:#6F6A6D"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0D5F53" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-fingerprint" aria-hidden="true"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"></path><path d="M14 13.12c0 2.38 0 6.38-1 8.88"></path><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"></path><path d="M2 12a10 10 0 0 1 18-6"></path><path d="M2 16h.01"></path><path d="M21.8 16c.2-2 .131-5.354 0-6"></path><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"></path><path d="M8.65 22c.21-.66.45-1.32.57-2"></path><path d="M9 6.8a6 6 0 0 1 9 5.2v2"></path></svg>Use biometrics</div></div></div></div>
+<div class="phone abs" style="left:322px;top:70px;width:184px;height:430px"><div class="scr"><span class="notch"></span><div style="padding:34px 12px 0"><div class="disp" style="font-size:17px">Services</div>
+<div class="row" style="margin-top:9px;padding:9px;border-radius:10px;background:#fff;border:1px solid rgba(22,22,22,.12)"><span class="ico" style="width:24px;height:24px"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wrench" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg></span><div class="col" style="flex:1"><span style="font-size:10.5px;font-weight:600">Home repair</span><span class="s" style="font-size:9px">From 9 AM</span></div><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></div><div class="row" style="margin-top:9px;padding:9px;border-radius:10px;background:#E6F1EE;border:1.5px solid #0D5F53"><span class="ico" style="width:24px;height:24px"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></svg></span><div class="col" style="flex:1"><span style="font-size:10.5px;font-weight:600">Deep cleaning</span><span class="s" style="font-size:9px">Tomorrow</span></div><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></div><div class="row" style="margin-top:9px;padding:9px;border-radius:10px;background:#fff;border:1px solid rgba(22,22,22,.12)"><span class="ico" style="width:24px;height:24px"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-car" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"></path><circle cx="7" cy="17" r="2"></circle><path d="M9 17h6"></path><circle cx="17" cy="17" r="2"></circle></svg></span><div class="col" style="flex:1"><span style="font-size:10.5px;font-weight:600">Car service</span><span class="s" style="font-size:9px">This week</span></div><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></div><div class="row" style="margin-top:9px;padding:9px;border-radius:10px;background:#fff;border:1px solid rgba(22,22,22,.12)"><span class="ico" style="width:24px;height:24px"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-scissors" aria-hidden="true"><circle cx="6" cy="6" r="3"></circle><path d="M8.12 8.12 12 12"></path><path d="M20 4 8.12 15.88"></path><circle cx="6" cy="18" r="3"></circle><path d="M14.8 14.8 20 20"></path></svg></span><div class="col" style="flex:1"><span style="font-size:10.5px;font-weight:600">Salon at home</span><span class="s" style="font-size:9px">Today</span></div><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></div></div></div></div>
+<div class="phone abs" style="left:552px;top:70px;width:184px;height:430px"><div class="scr"><span class="notch"></span><div style="padding:34px 12px 0"><div class="disp" style="font-size:17px">Booking</div>
+<div style="margin-top:10px;height:118px;border-radius:12px;background:#E6F1EE;position:relative;overflow:hidden"><svg class="abs" style="inset:0" viewBox="0 0 156 118" preserveAspectRatio="none"><g stroke="#fff" stroke-width="6"><path d="M0 40 H156"/><path d="M0 88 H156"/><path d="M50 0 V118"/><path d="M112 0 V118"/></g><path d="M20 100 C 50 96, 52 50, 82 46 S 126 30, 136 18" fill="none" stroke="#0D5F53" stroke-width="2.5"/><circle cx="136" cy="18" r="5" fill="#FF6F00"/></svg></div>
+<div class="row" style="margin-top:9px;font-size:10.5px"><span class="chk" style="width:14px;height:14px"><svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>Booked</div><div class="row" style="margin-top:9px;font-size:10.5px"><span class="chk" style="width:14px;height:14px"><svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>Partner assigned</div><div class="row" style="margin-top:9px;font-size:10.5px"><span class="chk" style="width:14px;height:14px"><svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>On the way</div><div class="row" style="margin-top:9px;font-size:10.5px"><span class="chk off" style="width:14px;height:14px"></span>Completed</div></div></div></div>
+<svg class="abs" style="left:278px;top:276px" width="44" height="20"><path d="M2 10 H38" stroke="#BFE3DA" stroke-width="1.5" stroke-dasharray="3 3"/><path d="M34 5 L40 10 L34 15" stroke="#BFE3DA" stroke-width="1.5" fill="none"/></svg><svg class="abs" style="left:508px;top:276px" width="44" height="20"><path d="M2 10 H38" stroke="#BFE3DA" stroke-width="1.5" stroke-dasharray="3 3"/><path d="M34 5 L40 10 L34 15" stroke="#BFE3DA" stroke-width="1.5" fill="none"/></svg>
+<div class="card abs" style="right:36px;top:84px;width:180px">
+<div class="hd"><span class="mono">Built in</span></div>
+
+<div class="li">
+<span class="ico"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bell" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"></path><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path></svg></span>
+<div class="col" style="flex:1;min-width:0"><span class="t" style="font-size:12px">Push notifications</span></div></div>
+<div class="li">
+<span class="ico"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-credit-card" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"></rect><line x1="2" x2="22" y1="10" y2="10"></line></svg></span>
+<div class="col" style="flex:1;min-width:0"><span class="t" style="font-size:12px">Payments</span></div></div>
+<div class="li">
+<span class="ico"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg></span>
+<div class="col" style="flex:1;min-width:0"><span class="t" style="font-size:12px">Maps & location</span></div></div>
+<div class="li">
+<span class="ico"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layout-dashboard" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"></rect><rect width="7" height="5" x="14" y="3" rx="1"></rect><rect width="7" height="9" x="14" y="12" rx="1"></rect><rect width="7" height="5" x="3" y="16" rx="1"></rect></svg></span>
+<div class="col" style="flex:1;min-width:0"><span class="t" style="font-size:12px">Admin panel</span></div></div></div>
+<div class="card dark abs" style="right:36px;top:380px;width:180px;padding:12px 14px"><div class="mono" style="color:#9FD3C7">One codebase</div><div class="row" style="margin-top:8px"><span class="pill ">iOS</span><span class="pill ">Android</span></div></div></div></body></html>

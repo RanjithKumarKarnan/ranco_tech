@@ -16,6 +16,7 @@ import {
 } from '../components/sections';
 import { services, getService } from '../data/services';
 import { faqs, getProjects } from '../data/content';
+import { getMedia } from '../data/media';
 
 const reasons = [
   { title: 'Talk to the people building it.', text: 'No account-manager relay. You speak directly with the designers and developers on your project, by WhatsApp, email or video call.' },
@@ -76,7 +77,8 @@ const HomePage = () => {
       {/* 2. Hero media */}
       <div className="mx-auto max-w-[1632px] pb-16 lg:pb-24">
         <MediaFrame id="HOME-HERO">
-          <DemoPanel />
+          {/* Coded fallback panel only while no hero artwork is registered (the artwork already has its own panel) */}
+          {!getMedia('HOME-HERO')?.src && <DemoPanel />}
         </MediaFrame>
       </div>
 

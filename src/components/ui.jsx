@@ -142,16 +142,20 @@ export const MediaFrame = ({ id, src: srcOverride, alt: altOverride, dark = fals
       }}
     >
       {src ? (
-        <img
-          src={src}
-          alt={alt}
-          width={m.w}
-          height={m.h}
-          loading={m.priority ? 'eager' : 'lazy'}
-          decoding="async"
-          {...(m.priority ? { fetchPriority: 'high' } : {})}
-          style={{ objectFit: m.fit, objectPosition: m.position || 'center' }}
-        />
+        <picture className="contents">
+          {/* Separate art direction below 768px (matches the --ar-m switch in .media) */}
+          {m.mobileSrc && !srcOverride && <source media="(max-width: 767px)" srcSet={m.mobileSrc} width={m.mobile.w} height={m.mobile.h} />}
+          <img
+            src={src}
+            alt={alt}
+            width={m.w}
+            height={m.h}
+            loading={m.priority ? 'eager' : 'lazy'}
+            decoding="async"
+            {...(m.priority ? { fetchPriority: 'high' } : {})}
+            style={{ width: '100%', height: '100%', objectFit: m.fit, objectPosition: m.position || 'center' }}
+          />
+        </picture>
       ) : (
         <div className={cx('absolute inset-0 flex items-center justify-center p-4 text-center', dark ? 'text-white/50' : 'text-ink/45')} aria-hidden="true">
           <span className="t-label">

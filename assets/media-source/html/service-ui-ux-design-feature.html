@@ -1,0 +1,73 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden}
+body{font-family:'Instrument Sans',system-ui,sans-serif;color:#161616;-webkit-font-smoothing:antialiased;font-size:13px;line-height:1.35}
+.stage{position:relative;width:100vw;height:100vh;overflow:hidden}
+.abs{position:absolute}
+.disp{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.02}
+.mono{font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:9.5px;font-weight:500}
+.card{background:#FBFAF9;border:1px solid rgba(22,22,22,.12);border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px -12px rgba(8,59,52,.22)}
+.card.white{background:#fff}
+.card.dark{background:#161616;color:#F4F2EF;border-color:rgba(255,255,255,.08)}
+.card.teal{background:#0D5F53;color:#fff;border-color:rgba(255,255,255,.12)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:1px solid rgba(22,22,22,.12)}
+.dark .hd,.teal .hd{border-color:rgba(255,255,255,.1)}
+.t{font-weight:600;font-size:13px}
+.s{color:#6F6A6D;font-size:11.5px}
+.dark .s,.teal .s{color:rgba(244,242,239,.62)}
+.row{display:flex;align-items:center;gap:8px}
+.col{display:flex;flex-direction:column}
+.pill{display:inline-flex;align-items:center;gap:5px;height:20px;padding:0 8px;border:1px solid rgba(22,22,22,.12);border-radius:999px;font-family:'DM Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;background:#fff}
+.dark .pill,.teal .pill{background:transparent;border-color:rgba(255,255,255,.22);color:#F4F2EF}
+.pill.ok{color:#0D5F53;border-color:rgba(13,95,83,.35);background:#E6F1EE}
+.pill.solid{background:#161616;color:#fff;border-color:#161616}
+.pill.accent{color:#B84F00;border-color:rgba(255,111,0,.45);background:#FFF1E6}
+.dot{width:7px;height:7px;border-radius:50%;background:#0D5F53;flex:none}
+.dot.o{background:#FF6F00}
+.dot.g{background:#CFCBC6}
+.ico{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:7px;background:#E6F1EE;color:#0D5F53;flex:none}
+.dark .ico{background:rgba(255,255,255,.08);color:#9FD3C7}
+.chk{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:#0D5F53;color:#fff;flex:none}
+.chk.off{background:transparent;border:1.5px solid #CFCBC6}
+.li{display:flex;align-items:center;gap:9px;padding:8px 12px;border-bottom:1px solid rgba(22,22,22,.12)}
+.li:last-child{border-bottom:0}
+.dark .li{border-color:rgba(255,255,255,.08)}
+.sk{height:6px;border-radius:3px;background:#E4E0DB}
+.dark .sk{background:rgba(255,255,255,.12)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:26px;padding:0 12px;border-radius:999px;background:#161616;color:#fff;font-family:'DM Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:.05em}
+.btn.t2{background:#0D5F53}
+.btn.ol{background:transparent;color:#161616;border:1px solid #161616}
+.chrome{display:flex;align-items:center;gap:5px;padding:8px 10px;border-bottom:1px solid rgba(22,22,22,.12)}
+.chrome i{width:7px;height:7px;border-radius:50%;background:#DCD7D1;display:block}
+.url{margin-left:8px;flex:1;height:16px;border-radius:999px;background:#F1EEEA;font-family:'DM Mono',monospace;font-size:8.5px;color:#6F6A6D;display:flex;align-items:center;padding:0 8px}
+.phone{background:#161616;border-radius:26px;padding:6px;box-shadow:0 18px 40px -16px rgba(8,59,52,.45)}
+.phone .scr{background:#FBFAF9;border-radius:21px;overflow:hidden;height:100%;position:relative}
+.notch{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:54px;height:14px;border-radius:9px;background:#161616;z-index:2}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:4px 4px}
+
+body{width:965px;height:543px;background:#EDEBE7}
+.canvas{background-image:radial-gradient(rgba(0,0,0,.08) 1px,transparent 1px);background-size:16px 16px}</style></head><body><div class="stage">
+<div class="abs canvas" style="inset:0"></div>
+<div class="card white abs" style="left:40px;top:30px;width:300px;padding:16px">
+<div class="mono" style="color:#6F6A6D">Colour tokens</div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px">
+<div><div style="height:38px;border-radius:7px;background:#0D5F53;border:1px solid rgba(22,22,22,.12)"></div><div style="font-size:10.5px;font-weight:600;margin-top:5px">Primary</div><div class="mono" style="font-size:8px;color:#6F6A6D;letter-spacing:.02em">#0D5F53</div></div><div><div style="height:38px;border-radius:7px;background:#CFE5E0;border:1px solid rgba(22,22,22,.12)"></div><div style="font-size:10.5px;font-weight:600;margin-top:5px">Tint</div><div class="mono" style="font-size:8px;color:#6F6A6D;letter-spacing:.02em">#CFE5E0</div></div><div><div style="height:38px;border-radius:7px;background:#E6F1EE;border:1px solid rgba(22,22,22,.12)"></div><div style="font-size:10.5px;font-weight:600;margin-top:5px">Surface</div><div class="mono" style="font-size:8px;color:#6F6A6D;letter-spacing:.02em">#E6F1EE</div></div><div><div style="height:38px;border-radius:7px;background:#FF6F00;border:1px solid rgba(22,22,22,.12)"></div><div style="font-size:10.5px;font-weight:600;margin-top:5px">Accent</div><div class="mono" style="font-size:8px;color:#6F6A6D;letter-spacing:.02em">#FF6F00</div></div><div><div style="height:38px;border-radius:7px;background:#161616;border:1px solid rgba(22,22,22,.12)"></div><div style="font-size:10.5px;font-weight:600;margin-top:5px">Ink</div><div class="mono" style="font-size:8px;color:#6F6A6D;letter-spacing:.02em">#161616</div></div><div><div style="height:38px;border-radius:7px;background:#FBFAF9;border:1px solid rgba(22,22,22,.12)"></div><div style="font-size:10.5px;font-weight:600;margin-top:5px">Paper</div><div class="mono" style="font-size:8px;color:#6F6A6D;letter-spacing:.02em">#FBFAF9</div></div></div>
+<div class="mono" style="color:#6F6A6D;margin-top:16px">Type scale</div>
+<div class="row" style="justify-content:space-between;margin-top:8px;align-items:baseline"><span class="disp" style="font-size:26px">Display</span><span class="mono" style="font-size:8px;color:#6F6A6D">26px</span></div><div class="row" style="justify-content:space-between;margin-top:8px;align-items:baseline"><span class="disp" style="font-size:18px">Heading</span><span class="mono" style="font-size:8px;color:#6F6A6D">18px</span></div><div class="row" style="justify-content:space-between;margin-top:8px;align-items:baseline"><span class="" style="font-size:13px">Body</span><span class="mono" style="font-size:8px;color:#6F6A6D">13px</span></div><div class="row" style="justify-content:space-between;margin-top:8px;align-items:baseline"><span class="mono" style="font-size:9.5px">Label</span><span class="mono" style="font-size:8px;color:#6F6A6D">9.5px</span></div></div>
+<div class="card white abs" style="left:360px;top:30px;width:300px;padding:16px">
+<div class="mono" style="color:#6F6A6D">Button states</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin-top:12px;align-items:center">
+<div class="col" style="gap:6px"><span class="s" style="font-size:10px">Default</span><span class="btn">Get started</span></div><div class="col" style="gap:6px"><span class="s" style="font-size:10px">Hover</span><span class="btn" style="background:#fff;color:#161616;border:1px solid #161616">Get started</span></div><div class="col" style="gap:6px"><span class="s" style="font-size:10px">Focus</span><span class="btn" style="box-shadow:0 0 0 3px rgba(13,95,83,.45)">Get started</span></div><div class="col" style="gap:6px"><span class="s" style="font-size:10px">Disabled</span><span class="btn" style="background:#DCD7D1;color:#8E8985">Get started</span></div></div>
+<div class="mono" style="color:#6F6A6D;margin-top:18px">Form field</div>
+<div style="margin-top:8px;height:32px;border:1.5px solid #0D5F53;border-radius:999px;font-size:11px;display:flex;align-items:center;padding:0 12px">priya@example.com</div>
+<div style="margin-top:8px;height:32px;border:1.5px solid #D93025;border-radius:999px;font-size:11px;color:#6F6A6D;display:flex;align-items:center;padding:0 12px">Phone number</div>
+<div class="row" style="margin-top:5px;font-size:10px;color:#B3261E"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-alert" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg>Enter a 10-digit number</div></div>
+<div class="card dark abs" style="left:680px;top:30px;width:245px;padding:16px">
+<div class="mono" style="color:#9FD3C7">Checkout flow</div>
+<div class="row" style="margin-top:12px"><span style="width:22px;height:22px;border-radius:50%;border:1.5px solid #9FD3C7;display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:9.5px">1</span><span style="font-size:12px">Cart</span></div><div style="margin:4px 0 0 10px;width:1.5px;height:12px;background:rgba(255,255,255,.2)"></div><div class="row" style="margin-top:12px"><span style="width:22px;height:22px;border-radius:50%;border:1.5px solid #9FD3C7;display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:9.5px">2</span><span style="font-size:12px">Delivery address</span></div><div style="margin:4px 0 0 10px;width:1.5px;height:12px;background:rgba(255,255,255,.2)"></div><div class="row" style="margin-top:12px"><span style="width:22px;height:22px;border-radius:50%;border:1.5px solid #9FD3C7;display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:9.5px">3</span><span style="font-size:12px">Payment</span></div><div style="margin:4px 0 0 10px;width:1.5px;height:12px;background:rgba(255,255,255,.2)"></div><div class="row" style="margin-top:12px"><span style="width:22px;height:22px;border-radius:50%;border:1.5px solid #FF6F00;display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:9.5px">4</span><span style="font-size:12px">Order confirmed</span></div>
+<div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);font-size:11px;color:rgba(244,242,239,.7)">Each step is mapped and reviewed with you before design starts</div></div>
+<div class="card abs" style="left:40px;top:392px;width:885px;padding:14px 16px"><div class="row" style="gap:10px">
+<span class="mono" style="margin-right:8px">Deliverables</span><span class="pill ok">User flows</span><span class="pill ">Wireframes</span><span class="pill ">Clickable prototype</span><span class="pill ">Design system</span><span class="pill ">Developer handoff</span><span class="pill accent">Accessibility review</span></div>
+<div class="row" style="margin-top:12px;gap:10px;color:#6F6A6D;font-size:11px"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0D5F53" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-figma" aria-hidden="true"><path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z"></path><path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z"></path><path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0z"></path><path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 1 1-7 0z"></path><path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z"></path></svg>Designed in Figma and reviewed with you before development starts</div></div></div></body></html>

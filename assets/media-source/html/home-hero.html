@@ -1,0 +1,97 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden}
+body{font-family:'Instrument Sans',system-ui,sans-serif;color:#161616;-webkit-font-smoothing:antialiased;font-size:13px;line-height:1.35}
+.stage{position:relative;width:100vw;height:100vh;overflow:hidden}
+.abs{position:absolute}
+.disp{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.02}
+.mono{font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:9.5px;font-weight:500}
+.card{background:#FBFAF9;border:1px solid rgba(22,22,22,.12);border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px -12px rgba(8,59,52,.22)}
+.card.white{background:#fff}
+.card.dark{background:#161616;color:#F4F2EF;border-color:rgba(255,255,255,.08)}
+.card.teal{background:#0D5F53;color:#fff;border-color:rgba(255,255,255,.12)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:1px solid rgba(22,22,22,.12)}
+.dark .hd,.teal .hd{border-color:rgba(255,255,255,.1)}
+.t{font-weight:600;font-size:13px}
+.s{color:#6F6A6D;font-size:11.5px}
+.dark .s,.teal .s{color:rgba(244,242,239,.62)}
+.row{display:flex;align-items:center;gap:8px}
+.col{display:flex;flex-direction:column}
+.pill{display:inline-flex;align-items:center;gap:5px;height:20px;padding:0 8px;border:1px solid rgba(22,22,22,.12);border-radius:999px;font-family:'DM Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;background:#fff}
+.dark .pill,.teal .pill{background:transparent;border-color:rgba(255,255,255,.22);color:#F4F2EF}
+.pill.ok{color:#0D5F53;border-color:rgba(13,95,83,.35);background:#E6F1EE}
+.pill.solid{background:#161616;color:#fff;border-color:#161616}
+.pill.accent{color:#B84F00;border-color:rgba(255,111,0,.45);background:#FFF1E6}
+.dot{width:7px;height:7px;border-radius:50%;background:#0D5F53;flex:none}
+.dot.o{background:#FF6F00}
+.dot.g{background:#CFCBC6}
+.ico{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:7px;background:#E6F1EE;color:#0D5F53;flex:none}
+.dark .ico{background:rgba(255,255,255,.08);color:#9FD3C7}
+.chk{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:#0D5F53;color:#fff;flex:none}
+.chk.off{background:transparent;border:1.5px solid #CFCBC6}
+.li{display:flex;align-items:center;gap:9px;padding:8px 12px;border-bottom:1px solid rgba(22,22,22,.12)}
+.li:last-child{border-bottom:0}
+.dark .li{border-color:rgba(255,255,255,.08)}
+.sk{height:6px;border-radius:3px;background:#E4E0DB}
+.dark .sk{background:rgba(255,255,255,.12)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:26px;padding:0 12px;border-radius:999px;background:#161616;color:#fff;font-family:'DM Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:.05em}
+.btn.t2{background:#0D5F53}
+.btn.ol{background:transparent;color:#161616;border:1px solid #161616}
+.chrome{display:flex;align-items:center;gap:5px;padding:8px 10px;border-bottom:1px solid rgba(22,22,22,.12)}
+.chrome i{width:7px;height:7px;border-radius:50%;background:#DCD7D1;display:block}
+.url{margin-left:8px;flex:1;height:16px;border-radius:999px;background:#F1EEEA;font-family:'DM Mono',monospace;font-size:8.5px;color:#6F6A6D;display:flex;align-items:center;padding:0 8px}
+.phone{background:#161616;border-radius:26px;padding:6px;box-shadow:0 18px 40px -16px rgba(8,59,52,.45)}
+.phone .scr{background:#FBFAF9;border-radius:21px;overflow:hidden;height:100%;position:relative}
+.notch{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:54px;height:14px;border-radius:9px;background:#161616;z-index:2}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:4px 4px}
+
+body{width:1425px;height:724px;background:#ECE6DE}
+
+.laptop{position:absolute}
+.laptop .lid{background:#1B1A1A;border-radius:14px 14px 4px 4px;padding:10px 10px 12px;box-shadow:0 30px 60px -28px rgba(8,59,52,.55)}
+.laptop .lid .scr{background:#fff;border-radius:4px;overflow:hidden;height:100%}
+.laptop .base{height:14px;margin:0 -7%;background:linear-gradient(#D9D5CF,#B9B4AD);border-radius:0 0 14px 14px;position:relative}
+.laptop .base:after{content:'';position:absolute;left:42%;right:42%;top:0;height:5px;background:#A9A49D;border-radius:0 0 6px 6px}
+.frost{background:rgba(255,255,255,.58);backdrop-filter:blur(18px) saturate(1.1);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.75);border-radius:16px;box-shadow:0 24px 60px -30px rgba(8,59,52,.45)}
+.blob{position:absolute;border-radius:50%;filter:blur(2px)}
+.paper{position:absolute;background:#FFFEFC;border-radius:4px;box-shadow:0 1px 1px rgba(0,0,0,.06),0 18px 36px -18px rgba(0,0,0,.35)}
+.sticky{position:absolute;padding:12px;border-radius:3px;font-size:12px;line-height:1.3;box-shadow:0 10px 20px -12px rgba(0,0,0,.35)}
+.field{position:absolute;inset:0;background:radial-gradient(90% 120% at 18% 20%,#F6F2EC 0%,#ECE6DE 48%,#DCE9E4 100%)}</style></head><body><div class="stage">
+<div class="field"></div><div class="grain" style="opacity:.55"></div>
+<div class="blob" style="left:1010px;top:110px;width:300px;height:300px;background:#CFE5E0"></div>
+<div class="blob" style="left:1180px;top:430px;width:200px;height:200px;background:#F6C9A4;opacity:.7"></div>
+<div class="laptop" style="left:96px;top:92px;width:700px"><div class="lid" style="height:452px"><div class="scr">
+<div style="padding:15.84px 21.12px 0" class="row"><span style="width:17.16px;height:17.16px;border-radius:4px;background:#0D5F53"></span><span class="t" style="font-size:14.520000000000001px">Your business</span><span style="flex:1"></span>
+<span class="s" style="font-size:12.540000000000001px">Services</span><span class="s" style="font-size:12.540000000000001px">Work</span><span class="s" style="font-size:12.540000000000001px">About</span><span class="btn t2" style="height:26.400000000000002px;font-size:9.9px;padding:0 11.88px">Contact</span></div>
+<div style="display:grid;grid-template-columns:1.1fr 1fr;gap:21.12px;padding:26.400000000000002px 21.12px 0;align-items:center">
+<div><div class="mono" style="color:#0D5F53;font-size:11.22px">Welcome</div><div class="disp" style="font-size:31.68px;margin-top:7.92px">Fast, responsive business website</div>
+<div class="sk" style="width:90%;margin-top:13.200000000000001px;height:6.6000000000000005px"></div><div class="sk" style="width:66%;margin-top:6.6000000000000005px;height:6.6000000000000005px"></div>
+<div class="row" style="margin-top:15.84px"><span class="btn t2" style="height:29.040000000000003px;font-size:10.56px;white-space:nowrap">Get a quote</span><span class="btn ol" style="height:29.040000000000003px;font-size:10.56px">Our work</span></div></div>
+<div style="aspect-ratio:4/3;border-radius:10.56px;background:linear-gradient(155deg,#CFE5E0,#E6F1EE);position:relative;overflow:hidden"><div class="abs" style="left:16%;right:16%;top:20%;bottom:0;background:#fff;border-radius:6px 6px 0 0"></div><div class="abs" style="left:24%;right:40%;top:32%;height:6%;background:#E6F1EE;border-radius:3px"></div></div></div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:13.200000000000001px;padding:21.12px"><div style="border:1px solid rgba(22,22,22,.12);border-radius:7.92px;padding:10.56px"><div style="height:44.88px;border-radius:5.28px;background:#CFE5E0"></div><div class="sk" style="width:80%;margin-top:9.24px;height:5.28px"></div></div><div style="border:1px solid rgba(22,22,22,.12);border-radius:7.92px;padding:10.56px"><div style="height:44.88px;border-radius:5.28px;background:#EAE4DC"></div><div class="sk" style="width:80%;margin-top:9.24px;height:5.28px"></div></div><div style="border:1px solid rgba(22,22,22,.12);border-radius:7.92px;padding:10.56px"><div style="height:44.88px;border-radius:5.28px;background:#DDE8E4"></div><div class="sk" style="width:80%;margin-top:9.24px;height:5.28px"></div></div></div></div></div><div class="base"></div></div>
+<div class="phone abs" style="left:700px;top:250px;width:172px;height:350px"><div class="scr"><span class="notch"></span><div style="padding-top:26px">
+<div style="padding:7.4399999999999995px 9.92px 0" class="row"><span style="width:8.06px;height:8.06px;border-radius:4px;background:#0D5F53"></span><span class="t" style="font-size:6.82px">Your business</span><span style="flex:1"></span>
+<svg xmlns="http://www.w3.org/2000/svg" width="12.06" height="12.06" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></div>
+<div style="display:grid;grid-template-columns:1fr;gap:9.92px;padding:12.4px 9.92px 0;align-items:center">
+<div><div class="mono" style="color:#0D5F53;font-size:5.27px">Welcome</div><div class="disp" style="font-size:14.879999999999999px;margin-top:3.7199999999999998px">Fast, responsive business website</div>
+<div class="sk" style="width:90%;margin-top:6.2px;height:3.1px"></div><div class="sk" style="width:66%;margin-top:3.1px;height:3.1px"></div>
+<div class="row" style="margin-top:7.4399999999999995px"><span class="btn t2" style="height:13.64px;font-size:4.96px;white-space:nowrap">Get a quote</span></div></div>
+<div style="aspect-ratio:4/3;border-radius:4.96px;background:linear-gradient(155deg,#CFE5E0,#E6F1EE);position:relative;overflow:hidden"><div class="abs" style="left:16%;right:16%;top:20%;bottom:0;background:#fff;border-radius:6px 6px 0 0"></div><div class="abs" style="left:24%;right:40%;top:32%;height:6%;background:#E6F1EE;border-radius:3px"></div></div></div>
+<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6.2px;padding:9.92px"><div style="border:1px solid rgba(22,22,22,.12);border-radius:3.7199999999999998px;padding:4.96px"><div style="height:21.08px;border-radius:2.48px;background:#CFE5E0"></div><div class="sk" style="width:80%;margin-top:4.34px;height:2.48px"></div></div><div style="border:1px solid rgba(22,22,22,.12);border-radius:3.7199999999999998px;padding:4.96px"><div style="height:21.08px;border-radius:2.48px;background:#EAE4DC"></div><div class="sk" style="width:80%;margin-top:4.34px;height:2.48px"></div></div><div style="border:1px solid rgba(22,22,22,.12);border-radius:3.7199999999999998px;padding:4.96px"><div style="height:21.08px;border-radius:2.48px;background:#DDE8E4"></div><div class="sk" style="width:80%;margin-top:4.34px;height:2.48px"></div></div></div></div></div></div>
+<div class="frost abs" style="left:944px;top:64px;width:404px;padding:20px">
+<div class="row" style="justify-content:space-between"><span class="mono" style="color:#0D5F53;font-size:10.5px">Project workflow</span><span class="row" style="gap:6px;font-size:11px;color:#6F6A6D"><span class="dot"></span>Live</span></div>
+<div class="col" style="gap:9px;margin-top:14px">
+<div class="row" style="background:#fff;border:1px solid rgba(22,22,22,.12);border-radius:12px;padding:12px 14px;gap:12px">
+<span class="ico" style="width:34px;height:34px;border-radius:9px"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-globe" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg></span><div class="col" style="flex:1"><span style="font-size:14px;font-weight:600">Website Development</span><span class="s" style="font-size:12px">Page design</span></div><span class="pill accent">Review</span></div>
+<div class="row" style="background:#fff;border:1px solid rgba(22,22,22,.12);border-radius:12px;padding:12px 14px;gap:12px">
+<span class="ico" style="width:34px;height:34px;border-radius:9px"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-smartphone" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg></span><div class="col" style="flex:1"><span style="font-size:14px;font-weight:600">Mobile App</span><span class="s" style="font-size:12px">Prototype</span></div><span class="pill ok">In progress</span></div>
+<div class="row" style="background:#fff;border:1px solid rgba(22,22,22,.12);border-radius:12px;padding:12px 14px;gap:12px">
+<span class="ico" style="width:34px;height:34px;border-radius:9px"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-cart" aria-hidden="true"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg></span><div class="col" style="flex:1"><span style="font-size:14px;font-weight:600">E-commerce</span><span class="s" style="font-size:12px">Checkout flow</span></div><span class="pill ">Testing</span></div>
+<div class="row" style="background:#fff;border:1px solid rgba(22,22,22,.12);border-radius:12px;padding:12px 14px;gap:12px">
+<span class="ico" style="width:34px;height:34px;border-radius:9px"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-code-xml" aria-hidden="true"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></span><div class="col" style="flex:1"><span style="font-size:14px;font-weight:600">Custom Software</span><span class="s" style="font-size:12px">Admin dashboard</span></div><span class="pill ok">Build</span></div>
+<div class="row" style="background:#fff;border:1px solid rgba(22,22,22,.12);border-radius:12px;padding:12px 14px;gap:12px">
+<span class="ico" style="width:34px;height:34px;border-radius:9px"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-server-cog" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M4.5 10H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-.5"></path><path d="M4.5 14H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-.5"></path><path d="M6 6h.01"></path><path d="M6 18h.01"></path><path d="m15.7 13.4-.9-.3"></path><path d="m9.2 10.9-.9-.3"></path><path d="m10.6 15.7.3-.9"></path><path d="m13.6 15.7-.4-1"></path><path d="m10.8 9.3-.4-1"></path><path d="m8.3 13.6 1-.4"></path><path d="m14.7 10.8 1-.4"></path><path d="m13.4 8.3-.3.9"></path></svg></span><div class="col" style="flex:1"><span style="font-size:14px;font-weight:600">Hosting & Maintenance</span><span class="s" style="font-size:12px">Updates and backups</span></div><span class="pill ">Scheduled</span></div></div>
+<div style="margin:8px auto;width:0;height:18px;border-left:1.5px dashed rgba(22,22,22,.3)"></div>
+<div class="row" style="background:#fff;border:1px solid rgba(22,22,22,.12);border-radius:12px;padding:12px 14px;gap:12px"><span class="chk" style="width:34px;height:34px"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><div class="col" style="flex:1"><span style="font-size:14px;font-weight:600">Ready for launch</span><span class="s" style="font-size:12px">Signed off with you</span></div><span class="btn" style="height:30px">Go live</span></div></div></div></body></html>
