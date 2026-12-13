@@ -1,5 +1,6 @@
 const moved = (source, destination) => ({ source, destination, statusCode: 301 });
 
+// `npm run build` uses webpack: Turbopack's CSS worker needs a local network port, which Hostinger's build sandbox blocks
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
