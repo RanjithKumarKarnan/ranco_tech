@@ -1,8 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import {
   Accessibility,
-  ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   CalendarCheck,
@@ -12,8 +10,6 @@ import {
   MapPin,
   MessageCircle,
   MonitorSmartphone,
-  Pause,
-  Play,
   Plus,
   ShieldCheck,
   Star,
@@ -25,7 +21,11 @@ import { SITE, STATS } from '../data/site';
 import { clientLogos, engineeringPractices, processSteps, trackRecord } from '../data/content';
 import { featuredReviews, REVIEW_SUMMARY, reviews } from '../data/reviews';
 import { APPROVED_CLIENT_LOGOS, isApproved } from '../data/approvals';
-import { submitLead } from '../lib/submitLead';
+import { ProjectCard, ReviewCard, Stars } from './cards';
+import { ProjectCarousel, ReviewCarousel } from './Carousel';
+import { EmailCapture } from './EmailCapture';
+
+export { ProjectCard, ProjectCarousel, ReviewCarousel, EmailCapture };
 
 // Image beside text, 641/641 at 1440 with the text inset ≈72px (reference: Home use cases)
 export const AlternatingRow = ({ mediaId, label, title, text, action, reverse = false, tone = 'white' }) => (
@@ -129,7 +129,7 @@ export const BenefitCard = ({ title, text, icon: Icon, to, dark = false, childre
     dark ? 'bg-brand-700 text-white' : 'bg-surface-1 text-ink',
     to && !dark && 'hover:bg-surface-3',
   );
-  return to ? <Link to={to} className={classes}>{body}</Link> : <div className={classes}>{body}</div>;
+  return to ? <Link href={to} className={classes}>{body}</Link> : <div className={classes}>{body}</div>;
 };
 
 // 4-up, 2×2 on tablets, 1 column on phones
@@ -137,68 +137,6 @@ export const CardGrid = ({ children, columns = 4, className }) => (
   <div className={cx('grid grid-cols-1 gap-4 sm:grid-cols-2', columns === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3', className)}>
     {children}
   </div>
-);
-
-// Project media card (3-up, gap 8)
-export const ProjectCard = ({ project, headingLevel: Heading = 'h3' }) => (
-  <article className="reveal group flex flex-col">
-    <a href={project.url} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">
-      <MediaFrame id={`PROJECT-${project.id.toUpperCase()}`} zoom style={{ '--ar': '4 / 3' }} />
-    </a>
-    <div className="flex flex-grow flex-col pt-6 pr-6">
-      <Label className="text-dim">{project.category}</Label>
-      <Heading className="t-h4 mt-3">{project.title}</Heading>
-      <p className="t-body text-dim mt-3 flex-grow">{project.description}</p>
-      <a href={project.url} target="_blank" rel="noopener noreferrer" className="t-label arrow-link mt-6 self-start hover:text-brand-700">
-        Visit site <ArrowUpRight size={14} aria-hidden="true" />
-        <span className="sr-only">{project.title} (opens in a new tab)</span>
-      </a>
-    </div>
-  </article>
-);
-
-// Five stars filled to the exact rating (4.7 fills 94% of the row)
-const Stars = ({ rating, size = 14 }) => {
-  const row = (filled) => (
-    <span className="flex gap-0.5">
-      {[0, 1, 2, 3, 4].map((i) => (
-        <Star key={i} size={size} strokeWidth={1.4} className={cx('flex-shrink-0', filled && 'fill-current')} aria-hidden="true" />
-      ))}
-    </span>
-  );
-  return (
-    <span className="relative inline-flex text-accent-500" role="img" aria-label={`${rating} out of 5 stars`}>
-      {row(false)}
-      <span className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: `${(rating / 5) * 100}%` }}>{row(true)}</span>
-    </span>
-  );
-};
-
-// The initial sits underneath, so it shows if there is no photo or the photo fails to load
-const Avatar = ({ name, src }) => (
-  <span className="relative flex h-12 w-12 flex-shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-100 text-[18px] font-semibold text-brand-700 uppercase" aria-hidden="true">
-    {name[0]}
-    {src && <img src={src} alt="" width="48" height="48" loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full object-cover" />}
-  </span>
-);
-
-const ReviewCard = ({ review, className, quoteClassName }) => (
-  <figure className={cx('flex flex-col rounded-[12px] border border-white/10 bg-white/5 p-6 text-white transition-colors duration-200 hover:border-accent-500/60', className)}>
-    <figcaption className="flex items-center gap-4">
-      <Avatar name={review.name} src={review.avatar} />
-      <span className="min-w-0">
-        <span className="block truncate text-[16px] leading-5 font-semibold text-accent-500">{review.name}</span>
-        <span className="t-label text-dim mt-1 block">{review.country}</span>
-      </span>
-    </figcaption>
-    <p className="mt-5 flex items-center gap-2">
-      <Stars rating={review.rating} />
-      <span className="t-label" aria-hidden="true">{review.rating}</span>
-    </p>
-    <blockquote className={cx('t-body mt-4 text-white/90', quoteClassName)} lang={review.lang}>
-      <p className="break-words">{review.text}</p>
-    </blockquote>
-  </figure>
 );
 
 // Masonry columns, so short and long reviews pack without gaps
@@ -210,110 +148,6 @@ export const ReviewGrid = ({ items }) => (
       </div>
     ))}
   </div>
-);
-
-const SLIDE_INTERVAL_MS = 3500;
-const roundButton = 'flex h-10 w-10 items-center justify-center rounded-full border transition-colors';
-const roundButtonTones = {
-  light: 'border-line text-ink hover:border-ink',
-  dark: 'border-white/25 text-white hover:border-accent-500 hover:text-accent-500',
-};
-
-// Distance from one card to the next, including the gap
-const getStep = (track) => track.children[1].offsetLeft - track.children[0].offsetLeft;
-
-const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-// Scrolls one card forward (1) or back (-1), looping at either end
-const moveTrack = (track, direction) => {
-  const end = track.scrollWidth - track.clientWidth;
-  let left = track.scrollLeft + direction * getStep(track);
-  if (direction > 0 && track.scrollLeft >= end - 2) left = 0;
-  if (direction < 0 && track.scrollLeft <= 2) left = end;
-  const jump = Math.abs(left - track.scrollLeft) > track.clientWidth; // wrapping round: don't rewind through every card
-  track.scrollTo({ left, behavior: jump || prefersReducedMotion() ? 'instant' : 'smooth' });
-};
-
-// Advances one card at a time and loops. It waits while the pointer or keyboard focus is on it, and never
-// starts by itself for visitors who prefer reduced motion. Swiping and trackpad scrolling work natively.
-const Carousel = ({ items, renderItem, label, noun, itemClassName, dark = false }) => {
-  const button = cx(roundButton, roundButtonTones[dark ? 'dark' : 'light']);
-  const trackRef = useRef(null);
-  const [range, setRange] = useState(null); // cards in view, known once mounted
-  const [playing, setPlaying] = useState(true);
-  const [engaged, setEngaged] = useState(false);
-
-  useEffect(() => {
-    if (!playing || engaged || prefersReducedMotion()) return;
-    const timer = setInterval(() => moveTrack(trackRef.current, 1), SLIDE_INTERVAL_MS);
-    return () => clearInterval(timer);
-  }, [playing, engaged]);
-
-  const updateRange = () => {
-    const track = trackRef.current;
-    const step = getStep(track);
-    const first = Math.round(track.scrollLeft / step) + 1;
-    const last = first + Math.max(1, Math.round(track.clientWidth / step)) - 1;
-    setRange(last > first ? `${first}–${last}` : `${first}`);
-  };
-
-  useEffect(() => {
-    updateRange();
-    window.addEventListener('resize', updateRange);
-    return () => window.removeEventListener('resize', updateRange);
-  }, []);
-
-  return (
-    <div role="region" aria-roledescription="carousel" aria-label={label}>
-      <ul
-        ref={trackRef}
-        onScroll={updateRange}
-        onPointerEnter={() => setEngaged(true)}
-        onPointerLeave={() => setEngaged(false)}
-        onFocus={() => setEngaged(true)}
-        onBlur={() => setEngaged(false)}
-        className="relative flex snap-x snap-mandatory gap-4 overflow-x-auto [scrollbar-width:none]"
-      >
-        {items.map((item) => (
-          <li key={item.id} className={cx('flex-shrink-0 basis-[85%] snap-start sm:basis-[calc((100%-16px)/2)] lg:basis-[calc((100%-32px)/3)]', itemClassName)}>
-            {renderItem(item)}
-          </li>
-        ))}
-      </ul>
-
-      <div className="mt-6 flex items-center justify-between gap-4">
-        <p className="t-label text-dim">
-          {range ? `${range} of ` : ''}{items.length} {noun}s
-        </p>
-        <div className="flex gap-2">
-          <button type="button" onClick={() => moveTrack(trackRef.current, -1)} className={button} aria-label={`Previous ${noun}`}>
-            <ArrowLeft size={16} aria-hidden="true" />
-          </button>
-          <button type="button" onClick={() => setPlaying((p) => !p)} className={cx(button, 'motion-reduce:hidden')} aria-label={playing ? `Pause ${noun}s` : `Play ${noun}s`}>
-            {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
-          </button>
-          <button type="button" onClick={() => moveTrack(trackRef.current, 1)} className={button} aria-label={`Next ${noun}`}>
-            <ArrowRight size={16} aria-hidden="true" />
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-};
-
-export const ProjectCarousel = ({ items }) => (
-  <Carousel items={items} label="Selected work" noun="project" renderItem={(project) => <ProjectCard project={project} />} />
-);
-
-export const ReviewCarousel = ({ items }) => (
-  <Carousel
-    items={items}
-    label="Client reviews"
-    noun="review"
-    dark
-    itemClassName="h-[420px]"
-    renderItem={(review) => <ReviewCard review={review} className="h-full" quoteClassName="min-h-0 flex-1 overflow-y-auto pb-8 [mask-image:linear-gradient(black_80%,transparent)]" />}
-  />
 );
 
 // Home carousel: every review, starting with the three detailed ones
@@ -501,7 +335,7 @@ export const LinkRows = ({ items, columns = 2 }) => (
   <ul className={cx('grid grid-cols-1 gap-x-8 border-t border-line', columns === 2 && 'md:grid-cols-2')}>
     {items.map((item) => (
       <li key={item.to} className="border-b border-line">
-        <Link to={item.to} className="group flex items-center justify-between gap-4 py-5">
+        <Link href={item.to} className="group flex items-center justify-between gap-4 py-5">
           <span className="flex items-center gap-4">
             {item.icon && <item.icon size={18} strokeWidth={1.6} className="text-brand-700" aria-hidden="true" />}
             <span className="text-[18px] font-semibold">{item.label}</span>
@@ -563,55 +397,6 @@ export const SplitCta = ({ mediaId, title = ctaDefaults.title, text = ctaDefault
     </div>
   </FlushSplit>
 );
-
-// Newsletter: pill field 448×48 with an inset button (reference: Home email CTA)
-export const EmailCapture = () => {
-  const [email, setEmail] = useState('');
-  const [status, setStatus] = useState('idle'); // idle | loading | success | error
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setStatus('loading');
-    try {
-      await submitLead({ email, source: 'newsletter' }, 'New Newsletter Subscriber — RanCoTech Website');
-      setStatus('success');
-      setEmail('');
-    } catch {
-      setStatus('error');
-    }
-  };
-
-  if (status === 'success') {
-    return <p className="t-body mt-8" role="status">Thanks for subscribing — we’ll be in touch.</p>;
-  }
-
-  return (
-    <form onSubmit={handleSubmit} className="mt-8 w-full max-w-[448px]">
-      <div className="flex h-12 items-center rounded-full border border-line bg-white pr-1 pl-6 focus-within:border-ink">
-        <div className="flex min-w-0 flex-1 flex-col text-left">
-          <label htmlFor="newsletter-email" className="font-mono text-[10px] leading-3 tracking-[0.5px] text-muted uppercase">Email address</label>
-          <input
-            id="newsletter-email"
-            type="email"
-            name="email"
-            required
-            autoComplete="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="you@company.com"
-            className="w-full bg-transparent text-[15px] leading-5 outline-none placeholder:text-muted"
-          />
-        </div>
-        <button type="submit" disabled={status === 'loading'} className="pill pill-solid w-[143px] flex-shrink-0 disabled:opacity-60">
-          {status === 'loading' ? 'Sending…' : 'Subscribe'}
-        </button>
-      </div>
-      <p className="t-small text-dim mt-3" role={status === 'error' ? 'alert' : undefined}>
-        {status === 'error' ? `Something went wrong. Please try again or email ${SITE.email}.` : 'No spam. Every email lets you unsubscribe.'}
-      </p>
-    </form>
-  );
-};
 
 export const NewsletterBand = () => (
   <Section tone="soft">

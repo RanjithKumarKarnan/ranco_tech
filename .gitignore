@@ -7,6 +7,9 @@
 /build
 /dist
 /dist-ssr
+/.next
+/out
+next-env.d.ts
 
 # misc
 .DS_Store

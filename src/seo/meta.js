@@ -156,39 +156,26 @@ export const getPageMeta = (pathname) => {
   };
 };
 
-export const prerenderRoutes = [...Object.keys(pages), ...services.map((s) => `/services/${s.slug}`)];
+export const routes = [...Object.keys(pages), ...services.map((s) => `/services/${s.slug}`)];
 
-const escapeAttr = (value) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-
-// Server-side: the full set of <head> tags for a page, injected by scripts/prerender.mjs
-export const renderHeadTags = (meta) => {
+// Next.js metadata for a route; rendered into <head> on the server and kept current during navigation
+export const toMetadata = (pathname) => {
+  const meta = getPageMeta(pathname);
   const url = `${SITE.url}${meta.path === '/' ? '/' : meta.path}`;
-  const tags = [
-    `<title>${escapeAttr(meta.title)}</title>`,
-    `<meta name="description" content="${escapeAttr(meta.description)}" />`,
-    meta.noindex
-      ? '<meta name="robots" content="noindex, follow" />'
-      : '<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />',
-  ];
-  if (!meta.noindex) tags.push(`<link rel="canonical" href="${url}" />`);
-  tags.push(
-    '<meta property="og:type" content="website" />',
-    `<meta property="og:url" content="${url}" />`,
-    `<meta property="og:title" content="${escapeAttr(meta.title)}" />`,
-    `<meta property="og:description" content="${escapeAttr(meta.description)}" />`,
-    `<meta property="og:image" content="${OG_IMAGE}" />`,
-    '<meta property="og:image:width" content="1200" />',
-    '<meta property="og:image:height" content="630" />',
-    `<meta property="og:site_name" content="${SITE.name}" />`,
-    '<meta property="og:locale" content="en_US" />',
-    '<meta name="twitter:card" content="summary_large_image" />',
-    `<meta name="twitter:title" content="${escapeAttr(meta.title)}" />`,
-    `<meta name="twitter:description" content="${escapeAttr(meta.description)}" />`,
-    `<meta name="twitter:image" content="${OG_IMAGE}" />`,
-  );
-  if (meta.schema?.length) {
-    const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': meta.schema }).replace(/</g, '\\u003c');
-    tags.push(`<script type="application/ld+json">${json}</script>`);
-  }
-  return tags.join('\n    ');
+  return {
+    title: meta.title,
+    description: meta.description,
+    robots: meta.noindex ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large',
+    ...(meta.noindex ? {} : { alternates: { canonical: url } }),
+    openGraph: {
+      type: 'website',
+      url,
+      title: meta.title,
+      description: meta.description,
+      images: [{ url: OG_IMAGE, width: 1200, height: 630 }],
+      siteName: SITE.name,
+      locale: 'en_US',
+    },
+    twitter: { card: 'summary_large_image', title: meta.title, description: meta.description, images: [OG_IMAGE] },
+  };
 };

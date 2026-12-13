@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { Linkedin, Instagram } from 'lucide-react';
 import { SiFiverr } from 'react-icons/si';
 import { services } from '../data/services';
@@ -46,7 +46,7 @@ const Footer = () => (
         <FooterGroup title="Services" className="lg:col-span-3 lg:col-start-4">
           {services.map((service) => (
             <li key={service.slug}>
-              <Link to={`/services/${service.slug}`} className={linkClass}>{service.name}</Link>
+              <Link href={`/services/${service.slug}`} className={linkClass}>{service.name}</Link>
             </li>
           ))}
         </FooterGroup>
@@ -54,7 +54,7 @@ const Footer = () => (
         <FooterGroup title="Company" className="lg:col-span-3 lg:col-start-7">
           {companyLinks.map((link) => (
             <li key={link.to}>
-              <Link to={link.to} className={linkClass}>{link.label}</Link>
+              <Link href={link.to} className={linkClass}>{link.label}</Link>
             </li>
           ))}
         </FooterGroup>
@@ -92,7 +92,7 @@ const Footer = () => (
         <ul className="flex flex-wrap gap-x-6 gap-y-2">
           {legalLinks.map((link) => (
             <li key={link.to}>
-              <Link to={link.to} className="t-small text-white/60 hover:text-white">{link.label}</Link>
+              <Link href={link.to} className="t-small text-white/60 hover:text-white">{link.label}</Link>
             </li>
           ))}
         </ul>

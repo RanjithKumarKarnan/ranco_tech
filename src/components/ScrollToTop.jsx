@@ -1,5 +1,7 @@
-import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+'use client';
+
+import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 
 const HEADER_OFFSET = 96; // fixed 80px header + 16px breathing room
 
@@ -10,20 +12,37 @@ const getPageTop = (el) => {
   return top;
 };
 
+const scrollForLocation = () => {
+  const { hash } = window.location;
+  const target = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
+  if (target) {
+    window.scrollTo({ top: getPageTop(target) - HEADER_OFFSET, behavior: 'smooth' });
+  } else {
+    window.scrollTo(0, 0);
+  }
+};
+
 const ScrollToTop = () => {
-  const { pathname, hash, key } = useLocation();
+  const pathname = usePathname();
+
+  // Effects run after the new route is in the DOM, so the #section target can be looked up directly
+  useEffect(scrollForLocation, [pathname]);
 
   useEffect(() => {
-    // Effects run after the new route is in the DOM, so the #section target can be looked up directly
-    const target = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
-    if (target) {
-      window.scrollTo({ top: getPageTop(target) - HEADER_OFFSET, behavior: "smooth" });
-    } else {
-      window.scrollTo(0, 0);
-    }
-  }, [pathname, hash, key]);
+    // Back and forward start at the top too, rather than at the old scroll position
+    window.history.scrollRestoration = 'manual';
 
-  return null; // This component doesn't render anything
+    // A link to the page already open leaves the pathname unchanged, so handle it here
+    const onClick = (e) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const link = e.target.closest?.('a[href^="/"]');
+      if (link && !link.target && link.pathname === window.location.pathname) setTimeout(scrollForLocation, 0);
+    };
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, []);
+
+  return null;
 };
 
 export default ScrollToTop;

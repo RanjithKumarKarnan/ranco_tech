@@ -1,5 +1,8 @@
+'use client';
+
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { ChevronDown, Menu, X, ArrowRight, Info, HelpCircle, Star, Mail, MessageCircle, Send } from 'lucide-react';
 import { services } from '../data/services';
 import { SITE } from '../data/site';
@@ -60,7 +63,7 @@ const secondaryLinks = [
 ];
 
 export const Logo = ({ light = false, onClick }) => (
-  <Link to="/" onClick={onClick} className="font-display text-[22px] leading-5 font-bold tracking-[-0.5px] whitespace-nowrap" aria-label="RanCoTech home">
+  <Link href="/" onClick={onClick} className="font-display text-[22px] leading-5 font-bold tracking-[-0.5px] whitespace-nowrap" aria-label="RanCoTech home">
     <span className="text-accent-500">RanCo</span>
     <span className={light ? 'text-white' : 'text-brand-700'}>Tech</span>
   </Link>
@@ -68,7 +71,7 @@ export const Logo = ({ light = false, onClick }) => (
 
 const MenuLink = ({ item, className, children, onNavigate }) =>
   item.to ? (
-    <Link to={item.to} className={className} onClick={onNavigate}>{children}</Link>
+    <Link href={item.to} className={className} onClick={onNavigate}>{children}</Link>
   ) : (
     <a href={item.href} className={className} {...(item.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
       {children}
@@ -81,7 +84,7 @@ const MegaContent = ({ menu, onNavigate }) => (
     <div className="col-span-4 flex flex-col items-start gap-4 pr-8">
       <p className="t-label text-dim">{menu.rail.title}</p>
       <p className="t-body max-w-[280px]">{menu.rail.text}</p>
-      <Link to={menu.rail.link.to} onClick={onNavigate} className="t-label arrow-link mt-2 hover:text-brand-700">
+      <Link href={menu.rail.link.to} onClick={onNavigate} className="t-label arrow-link mt-2 hover:text-brand-700">
         {menu.rail.link.label} <ArrowRight size={14} aria-hidden="true" />
       </Link>
     </div>
@@ -136,7 +139,7 @@ const MobileGroup = ({ id, menu, open, onToggle, onNavigate }) => (
           </ul>
         </div>
       ))}
-      <Link to={menu.rail.link.to} onClick={onNavigate} className="t-label arrow-link py-3">
+      <Link href={menu.rail.link.to} onClick={onNavigate} className="t-label arrow-link py-3">
         {menu.rail.link.label} <ArrowRight size={14} aria-hidden="true" />
       </Link>
     </div>
@@ -144,7 +147,7 @@ const MobileGroup = ({ id, menu, open, onToggle, onNavigate }) => (
 );
 
 const Header = () => {
-  const { pathname } = useLocation();
+  const pathname = usePathname();
   const [openMenu, setOpenMenu] = useState(null); // 'services' | 'company' | null
   const [shownMenu, setShownMenu] = useState('services'); // keeps content during the close fade
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -270,20 +273,19 @@ const Header = () => {
                   <ChevronDown size={16} className={cx('transition-transform duration-200', openMenu === item.menu && 'rotate-180')} aria-hidden="true" />
                 </button>
               ) : (
-                <NavLink
+                <Link
                   key={item.to}
-                  to={item.to}
+                  href={item.to}
+                  aria-current={pathname === item.to ? 'page' : undefined}
                   onMouseEnter={() => setOpenMenu(null)}
-                  className={({ isActive: active }) =>
-                    cx(
-                      'flex h-11 items-center rounded-full px-4 text-[16px] leading-6 whitespace-nowrap transition-colors duration-200',
-                      onDark ? 'hover:bg-white/15' : 'hover:bg-surface-3',
-                      active && 'font-semibold',
-                    )
-                  }
+                  className={cx(
+                    'flex h-11 items-center rounded-full px-4 text-[16px] leading-6 whitespace-nowrap transition-colors duration-200',
+                    onDark ? 'hover:bg-white/15' : 'hover:bg-surface-3',
+                    (pathname === item.to || pathname.startsWith(`${item.to}/`)) && 'font-semibold',
+                  )}
                 >
                   {item.label}
-                </NavLink>
+                </Link>
               ),
             )}
           </nav>
@@ -352,7 +354,7 @@ const Header = () => {
                   />
                 ) : (
                   <li key={item.to} className="border-b border-line">
-                    <Link to={item.to} onClick={closeAll} className="flex h-14 items-center text-[18px] font-semibold">{item.label}</Link>
+                    <Link href={item.to} onClick={closeAll} className="flex h-14 items-center text-[18px] font-semibold">{item.label}</Link>
                   </li>
                 ),
               )}
@@ -361,7 +363,7 @@ const Header = () => {
               <ul className="border-t border-line">
                 {secondaryLinks.map((link) => (
                   <li key={link.to} className="border-b border-line">
-                    <Link to={link.to} onClick={closeAll} className="t-label flex h-12 items-center">{link.label}</Link>
+                    <Link href={link.to} onClick={closeAll} className="t-label flex h-12 items-center">{link.label}</Link>
                   </li>
                 ))}
               </ul>

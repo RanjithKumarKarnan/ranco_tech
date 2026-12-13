@@ -1,17 +1,13 @@
-import { useParams } from 'react-router-dom';
 import { ArrowRight, MessageCircle } from 'lucide-react';
 import { Breadcrumbs, Button, CheckList, Container, Gate, Label, MediaFrame, RevealHeading, Section, SplitHeading, TagList } from '../components/ui';
 import { BenefitCard, CardGrid, FaqSection, LinkRows, ProcessSection, ProjectCard, SplitCta } from '../components/sections';
 import { getService, services } from '../data/services';
 import { getProjects } from '../data/content';
 import { SITE } from '../data/site';
-import NotFoundPage from './NotFoundPage';
 
 // Service template (reference: Product / Use case pages)
-const ServiceDetailPage = () => {
-  const { slug } = useParams();
+const ServiceDetailPage = ({ slug }) => {
   const service = getService(slug);
-  if (!service) return <NotFoundPage />;
 
   const key = service.slug.toUpperCase();
   const projects = getProjects(service.projects);
