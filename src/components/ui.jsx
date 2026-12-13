@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { Check } from 'lucide-react';
 import { getMedia } from '../data/media';
 import { isApproved } from '../data/approvals';
@@ -41,14 +41,14 @@ export const Label = ({ as: Tag = 'p', className, children }) => (
 export const Breadcrumbs = ({ items, className }) => (
   <nav aria-label="Breadcrumb" className={cx('t-label', className)}>
     <ol className="flex flex-wrap items-center gap-2">
-      <li><Link to="/" className="opacity-60 hover:opacity-100">Home</Link></li>
+      <li><Link href="/" className="opacity-60 hover:opacity-100">Home</Link></li>
       {items.map((item, i) => (
         <li key={item.label} className="flex items-center gap-2">
           <span aria-hidden="true" className="opacity-40">/</span>
           {i === items.length - 1 || !item.to ? (
             <span aria-current="page">{item.label}</span>
           ) : (
-            <Link to={item.to} className="opacity-60 hover:opacity-100">{item.label}</Link>
+            <Link href={item.to} className="opacity-60 hover:opacity-100">{item.label}</Link>
           )}
         </li>
       ))}
@@ -110,10 +110,10 @@ const pillVariants = {
   'ghost-light': 'pill-ghost-light',
 };
 
-// Pill button: router <Link> for internal paths, <a> for external/tel/mailto, <button> otherwise
+// Pill button: next/link <Link> for internal paths, <a> for external/tel/mailto, <button> otherwise
 export const Button = ({ to, href, variant = 'solid', size, className, children, ...rest }) => {
   const classes = cx('pill', size === 'sm' && 'pill-sm', pillVariants[variant], className);
-  if (to) return <Link to={to} className={classes} {...rest}>{children}</Link>;
+  if (to) return <Link href={to} className={classes} {...rest}>{children}</Link>;
   if (href) {
     const external = href.startsWith('http');
     return (

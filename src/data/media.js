@@ -120,6 +120,6 @@ export const media = Object.fromEntries([...base, ...serviceSlots, ...projectSlo
 
 export const getMedia = (id) => {
   const entry = media[id];
-  if (!entry && import.meta.env.DEV) console.warn(`[media] unknown slot ${id}`);
+  if (!entry && process.env.NODE_ENV !== 'production') console.warn(`[media] unknown slot ${id}`);
   return entry;
 };

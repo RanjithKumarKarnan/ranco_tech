@@ -1,5 +1,7 @@
+'use client';
+
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { Send, CheckCircle2 } from 'lucide-react';
 import { submitContact } from '../lib/submitLead';
 import { services } from '../data/services';
@@ -122,7 +124,7 @@ const ContactForm = () => {
       </button>
       <p className="t-small text-dim mt-4">
         By submitting, you agree to our{' '}
-        <Link to="/privacy-policy" className="underline hover:text-brand-700">privacy policy</Link>. We never sell your data.
+        <Link href="/privacy-policy" className="underline hover:text-brand-700">privacy policy</Link>. We never sell your data.
       </p>
     </form>
   );

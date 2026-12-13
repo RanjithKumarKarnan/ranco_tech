@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { PageHero, Section } from '../components/ui';
 import { CtaBand, FaqList } from '../components/sections';
@@ -25,7 +25,7 @@ const FaqPage = () => (
             <ul className="mt-6 border-t border-line">
               {services.map((s) => (
                 <li key={s.slug} className="border-b border-line">
-                  <Link to={`/services/${s.slug}`} className="group flex items-center justify-between gap-3 py-3 text-[15px] font-semibold hover:text-brand-700">
+                  <Link href={`/services/${s.slug}`} className="group flex items-center justify-between gap-3 py-3 text-[15px] font-semibold hover:text-brand-700">
                     {s.name}
                     <span className="arrow-link"><ArrowRight size={14} aria-hidden="true" /></span>
                   </Link>

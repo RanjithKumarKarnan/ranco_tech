@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import LegalPage from '../components/LegalPage';
 
 const sections = [
@@ -32,7 +32,7 @@ const sections = [
   },
   {
     heading: 'Privacy',
-    body: <>How we handle personal information is described in our <Link to="/privacy-policy" className="font-semibold text-brand-700 underline">Privacy Policy</Link>.</>,
+    body: <>How we handle personal information is described in our <Link href="/privacy-policy" className="font-semibold text-brand-700 underline">Privacy Policy</Link>.</>,
   },
   {
     heading: 'Governing law',
