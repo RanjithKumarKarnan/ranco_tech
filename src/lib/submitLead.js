@@ -1,3 +1,7 @@
+// Contact enquiries go to our own API. In dev the request is proxied by Vite (see vite.config.js),
+// because the API only accepts browser requests from the live domain.
+const CONTACT_API_URL = import.meta.env.DEV ? "/api/contact" : "https://rancoapi.rancotechnology.com/api/contact";
+
 // Web3Forms access key — sign up at https://web3forms.com with info@rancotechnology.com to get your key,
 // then paste it below. Until then, submissions are only saved to the Google Sheet (no email is sent).
 const WEB3FORMS_KEY = "YOUR_WEB3FORMS_ACCESS_KEY";
@@ -38,4 +42,19 @@ export const submitLead = async (fields, subject) => {
 
   sheet.catch(() => {});
   await sendEmail(fields, subject);
+};
+
+// Contact form: the API decides success or failure. The Google Sheet keeps a best-effort backup copy.
+export const submitContact = async (fields) => {
+  saveToSheet(fields).catch(() => {});
+
+  const res = await fetch(CONTACT_API_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify(fields),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || data.success === false) {
+    throw new Error(data.message || `Contact API responded with ${res.status}`);
+  }
 };

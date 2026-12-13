@@ -37,5 +37,8 @@ The design system follows `docs/RancoTech_Complete_Website_UI_UX_Design_Referenc
 
 ## Contact form
 
-Submissions go to Google Sheets and, once configured, by email via [Web3Forms](https://web3forms.com).
-Paste your Web3Forms access key into `WEB3FORMS_KEY` in `src/lib/submitLead.js` to receive emails.
+Enquiries are sent to `POST https://rancoapi.rancotechnology.com/api/contact`, with a backup copy in Google Sheets.
+In `npm run dev` the request is proxied to the live API, so a test submission creates a real enquiry.
+
+The newsletter field still uses Google Sheets and, once configured, [Web3Forms](https://web3forms.com)
+(`WEB3FORMS_KEY` in `src/lib/submitLead.js`).

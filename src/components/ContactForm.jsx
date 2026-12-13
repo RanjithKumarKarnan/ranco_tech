@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Send, CheckCircle2 } from 'lucide-react';
-import { submitLead } from '../lib/submitLead';
+import { submitContact } from '../lib/submitLead';
 import { services } from '../data/services';
 import { SITE } from '../data/site';
 
@@ -34,7 +34,7 @@ const ContactForm = () => {
     e.preventDefault();
     setStatus('loading');
     try {
-      await submitLead(formData, `New Lead from RanCoTech Website — ${formData.service}`);
+      await submitContact(formData);
       setSubmittedEmail(formData.email);
       setStatus('success');
       setFormData(emptyForm);

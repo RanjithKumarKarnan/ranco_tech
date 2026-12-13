@@ -9,4 +9,9 @@ export default defineConfig({
     tailwindcss(),
   ],
   base: '/',
+  server: {
+    proxy: {
+      '/api': { target: 'https://rancoapi.rancotechnology.com', changeOrigin: true },
+    },
+  },
 })
