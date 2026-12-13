@@ -72,7 +72,7 @@ const pages = {
   '/projects': {
     title: 'Our Work — Website & App Projects | RanCoTech',
     description:
-      'See websites RanCoTech has designed and built for healthcare institutions, schools, research organisations and businesses in India and Europe.',
+      'See websites RanCoTech has designed and built for advisory, engineering, research, medical, retail and service businesses.',
     trail: [{ name: 'Projects', path: '/projects' }],
   },
   '/about': {
@@ -84,7 +84,7 @@ const pages = {
   '/testimonials': {
     title: 'Client Reviews & Testimonials | RanCoTech',
     description:
-      'Where to read client reviews of RanCoTech, see the live websites we have built, and check our track record before you hire us.',
+      'Read all 63 client reviews of RanCoTech from Fiverr, rated 4.9 out of 5, and see the live websites we have built.',
     trail: [{ name: 'Reviews', path: '/testimonials' }],
   },
   '/faq': {

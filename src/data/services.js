@@ -41,7 +41,7 @@ export const services = [
       { q: 'Can I update the website myself?', a: 'Yes. Standard and premium websites include an admin panel or CMS, and we walk you through how to edit pages, images and blog posts.' },
       { q: 'Do you redesign existing websites?', a: 'Yes. We can modernise the design and rebuild the site on faster technology while keeping your URLs and content structure so you keep your existing rankings.' },
     ],
-    projects: ['school-of-hepatology', 'bharath-first-school', 'pech-weg'],
+    projects: ['watersolutech', 'pech-weg', '18-siddhars-research'],
   },
   {
     slug: 'mobile-app-development',
@@ -202,7 +202,7 @@ export const services = [
       { q: 'How long does UI/UX design take?', a: 'Most website and app design projects take 1–2 weeks depending on the number of screens.' },
       { q: 'Do you offer logo and brand design?', a: 'Yes. We design logos, colour palettes and typography so your website, app and marketing look consistent.' },
     ],
-    projects: ['sol-sprint'],
+    projects: [],
   },
   {
     slug: 'seo-services',

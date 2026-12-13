@@ -16,6 +16,10 @@ jobs.push(
 import { overview } from './interface-art/home.mjs';
 jobs.push({ name: 'home-overview', out: 'media/home/home-overview.webp', w: 1297, h: 730, html: overview });
 
+// Client project illustrations
+import { projectArt } from './interface-art/projects.mjs';
+jobs.push(...Object.entries(projectArt).map(([id, html]) => ({ name: `project-${id}`, out: `media/projects/${id}.webp`, w: 640, h: 480, html })));
+
 // Missing-asset completion (2026-12-12): Home, Services hero, service heroes and CTAs, About.
 import { scenes } from './interface-art/scenes.mjs';
 import { heroes, ctas } from './interface-art/service-media.mjs';

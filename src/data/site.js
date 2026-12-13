@@ -23,6 +23,6 @@ export const SITE = {
 export const STATS = [
   { value: '50+', label: 'Projects delivered' },
   { value: '11+', label: 'Countries served' },
-  { value: '5.0', label: 'Average client rating' },
+  { value: '4.9', label: 'Average client rating' },
   { value: '2 hrs', label: 'Typical reply time' },
 ];

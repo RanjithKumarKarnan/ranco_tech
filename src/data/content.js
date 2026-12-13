@@ -1,38 +1,21 @@
+// Shown in this order
 export const projects = [
+  {
+    id: 'watersolutech',
+    title: 'Water Solutions Technology',
+    category: 'Water advisory',
+    description: 'A website for a water advisory firm, presenting services such as efficiency audits, smart water monitoring and meter accuracy.',
+    image: '/media/projects/watersolutech.webp',
+    url: 'https://www.watersolutech.com/',
+    services: ['Web Development'],
+  },
   {
     id: 'pech-weg',
     title: 'Pech Weg',
     category: 'Local service business',
     description: 'A website for a scooter and e-bike repair service in the Netherlands, with WhatsApp contact and online booking front and centre.',
-    image: '/projects/pech-weg.webp',
+    image: '/media/projects/pech-weg.webp',
     url: 'https://pech-weg.nl/',
-    services: ['Web Development'],
-  },
-  {
-    id: 'sol-sprint',
-    title: 'Sol Sprint',
-    category: 'Web3 game website',
-    description: 'A playful, fully illustrated landing site for a Solana-based racing game, where players race in real time and climb the leaderboards.',
-    image: '/projects/sol-sprint.webp',
-    url: 'https://solsprint.xyz/',
-    services: ['UI/UX Design', 'Web Development'],
-  },
-  {
-    id: 'school-of-hepatology',
-    title: 'School of Hepatology',
-    category: 'Medical education',
-    description: 'The website of the Department of Hepatology at SGPGIMS, Lucknow, covering academics, events, collaborations and patient OPD information.',
-    image: '/projects/school-of-hepatology.webp',
-    url: 'https://schoolofhepatology.com/',
-    services: ['Web Development'],
-  },
-  {
-    id: 'bharath-first-school',
-    title: 'Bharath First School',
-    category: 'School website',
-    description: 'A website for a school in Perambalur, Tamil Nadu, with admissions, facilities, student information and a photo gallery.',
-    image: '/projects/bharath-first-school.webp',
-    url: 'https://bharathfirstschool.com/',
     services: ['Web Development'],
   },
   {
@@ -40,8 +23,53 @@ export const projects = [
     title: '18 Siddhars Research',
     category: 'Research institution',
     description: 'A bilingual research website exploring the medicinal knowledge of the 18 Siddhars for modern health applications.',
-    image: '/projects/18-siddhars-research.webp',
-    url: 'https://18siddharsresearch.com/',
+    image: '/media/projects/18-siddhars-research.webp',
+    url: 'https://www.18siddharsresearch.com/',
+    services: ['Web Development'],
+  },
+  {
+    id: 'labrain',
+    title: 'LaBrain',
+    category: 'Engineering and contracting',
+    description: 'A website for a Riyadh-based engineering and contracting company delivering civil, electrical, mechanical and smart-building systems.',
+    image: '/media/projects/labrain.webp',
+    url: 'https://labrain.co/',
+    services: ['Web Development'],
+  },
+  {
+    id: 'school-of-hepatology',
+    title: 'School of Hepatology',
+    category: 'Medical education',
+    description: 'The website of the Department of Hepatology at SGPGIMS, Lucknow, covering academics, events, collaborations and patient OPD information.',
+    image: '/media/projects/school-of-hepatology.webp',
+    url: 'https://schoolofhepatology.com/',
+    services: ['Web Development'],
+  },
+  {
+    id: 'vairam',
+    title: 'Vairam Jewellery',
+    category: 'Jewellery store',
+    description: 'A website for a diamond jewellery store, with its collections, saving scheme and appointment booking.',
+    image: '/media/projects/vairam.webp',
+    url: 'https://vairam.in/',
+    services: ['Web Development'],
+  },
+  {
+    id: 'primeselfdrivingcars',
+    title: 'Prime Self Driving Cars',
+    category: 'Car rental',
+    description: 'A website for self-drive and chauffeur-driven car rental in Coimbatore, Salem and Harur, with booking on WhatsApp.',
+    image: '/media/projects/primeselfdrivingcars.webp',
+    url: 'https://primeselfdrivingcars.com/',
+    services: ['Web Development'],
+  },
+  {
+    id: 'mathisnestladieshostel',
+    title: 'Mathi’s Nest Ladies Hostel',
+    category: 'Hostel accommodation',
+    description: 'A website for a ladies hostel in Trichy, highlighting safe accommodation with food and CCTV.',
+    image: '/media/projects/mathisnestladieshostel.webp',
+    url: 'https://mathisnestladieshostel.com/',
     services: ['Web Development'],
   },
 ];
@@ -64,7 +92,7 @@ export const clientLogos = [
 // Shown in place of the headline numbers (src/data/site.js) until they are verified: facts anyone can check on this site
 export const trackRecord = [
   { key: 'live', label: 'Live work', caption: 'Sites you can visit', text: 'Every project on our work page links to the live website, so you can judge the work yourself.' },
-  { key: 'reach', label: 'Clients', caption: 'India and abroad', text: 'From a school in Perambalur to a repair service in the Netherlands.' },
+  { key: 'reach', label: 'Clients', caption: 'India and abroad', text: 'From a repair service in the Netherlands to an engineering firm in Riyadh.' },
   { key: 'scope', label: 'Delivery', caption: 'Timelines in writing', text: 'Scope, timeline and quote are agreed in writing before development starts.' },
   { key: 'contact', label: 'Communication', caption: 'Direct contact', text: 'Email, WhatsApp and video calls, worked around your time zone.' },
 ];
@@ -78,20 +106,6 @@ export const engineeringPractices = [
   { key: 'performance', title: 'Performance', status: 'practice', text: 'Fast load times, part of the SEO foundations in every website we build.' },
   { key: 'accessibility', title: 'Accessibility', status: 'objective', text: 'We aim for keyboard-friendly, readable interfaces with clear contrast in every design.' },
   { key: 'reliability', title: 'Testing & reliability', status: 'practice', text: 'Testing before launch, then backups, updates and uptime monitoring on maintenance plans.' },
-];
-
-export const testimonials = [
-  { name: 'Robert Nicholl', country: 'United States', text: 'Excellent collaborative style and easy communication. Very amenable and willing to drive the solution. Initiated design improvements and insisted on quality. Got it done extremely fast.' },
-  { name: 'oscarhiemcke2', country: 'Netherlands', text: 'Very skilled and even exceeded my expectations with the quality of the work. Communication was also great, always responds fast. The work was often done in just a day.' },
-  { name: 'WF Media', country: 'Germany', text: 'Absolutely thrilled with the website redesign! The attention to detail and professionalism displayed throughout the project was top-notch.' },
-  { name: 'willamkelbert', country: 'Singapore', text: 'I had a fantastic experience — a top-notch e-commerce solution. Communication was seamless, with prompt responses and crystal-clear explanations.' },
-  { name: 'adam_dreja', country: 'Libya', text: 'Third project with Ranjith — all 3 ended satisfactorily. Instant replies, unlimited editing, well-behaved and skilled. 100% would ask again.' },
-  { name: 'Jachin Rupe', country: 'United States', text: 'Ranjith communicated a lot about the progress of the project. He also responded to my feedback when I needed things changed.' },
-  { name: 'talenbekova07', country: 'Kyrgyzstan', text: 'Our project was a resounding success! Completed on time, with impressive creativity and new ideas. Highly recommend for fast, quality, and innovative solutions.' },
-  { name: 'Cyranodd', country: 'Netherlands', text: 'Lovely working with Ranjith. I sure do recommend! Very fast reply as well. Could wish for a better experience to be honest.' },
-  { name: 'jacobluke0', country: 'Ireland', text: 'Utmost satisfaction! Profound expertise in design, coding, UX. Translated complex ideas smoothly.' },
-  { name: 'Anjalee Anuththa', country: 'Sri Lanka', text: 'Glad to work with him. Submitted the Project according to my expectations with required time. Recommend for others. You will never disappoint with his work.' },
-  { name: 'jillenrique', country: 'United Kingdom', text: 'Delivery was done well with no issues whatsoever! 100% highly recommended.' },
 ];
 
 export const processSteps = [

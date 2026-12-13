@@ -3,7 +3,7 @@
 // unapproved content is replaced by a finished, truthful fallback (see the components in src/components/sections.jsx).
 export const CONTENT_APPROVALS = {
   projects: true, // the five live client websites in src/data/content.js
-  testimonials: false, // client reviews in src/data/content.js (fallback: links to the public Fiverr reviews)
+  testimonials: true, // Fiverr reviews in src/data/reviews.js
   stats: false, // 50+ projects, 11+ countries, 5.0 rating, 2 hrs reply (src/data/site.js) (fallback: non-numerical track record)
   trustBadges: false, // certification or platform badges (none supplied yet; HOME-BADGE-* media slots)
 };

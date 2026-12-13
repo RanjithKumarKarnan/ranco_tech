@@ -66,9 +66,6 @@ const base = [
     alt: 'Illustrative planning board with discover, design, build and launch stages across RanCoTech services',
   }),
 
-  // Projects
-  slot('PROJECTS-HERO', 'Projects', 'Hero backdrop (full bleed, behind the carousel)', 1568, 990, 'Video or photo; until supplied the active project screenshot is used', { ref: 'C1' }),
-
   // About
   slot('ABOUT-HERO', 'About', 'Hero portrait (flush right)', 705, 705, 'Portrait or team photo', {
     ref: 'A1',
@@ -110,13 +107,12 @@ const serviceSlots = services.flatMap((s) => {
   ];
 });
 
-// Existing project screenshots are real assets and are used as-is
+// Project artwork is generated from assets/media-source/interface-art/projects.mjs
 const projectSlots = projects.map((p) =>
-  slot(`PROJECT-${p.id.toUpperCase()}`, 'Projects', `Project: ${p.title}`, 1280, 800, 'Website screenshot (supplied)', {
+  slot(`PROJECT-${p.id.toUpperCase()}`, 'Projects', `Project: ${p.title}`, 1280, 800, 'Illustration of the client’s website', {
     ref: 'C2',
     src: p.image,
-    alt: `${p.title} website designed and built by RanCoTech`,
-    position: 'top',
+    alt: `Illustration of the ${p.title} website`,
   }),
 );
 

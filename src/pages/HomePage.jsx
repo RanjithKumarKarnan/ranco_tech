@@ -8,14 +8,14 @@ import {
   LogoStrip,
   NewsletterBand,
   ProcessSection,
-  ProjectCard,
+  ProjectCarousel,
   SplitCta,
   StandardsSection,
   StatsSection,
   TestimonialsSection,
 } from '../components/sections';
 import { services, getService } from '../data/services';
-import { faqs, getProjects } from '../data/content';
+import { faqs, projects } from '../data/content';
 import { getMedia } from '../data/media';
 
 const reasons = [
@@ -73,6 +73,9 @@ const HomePage = () => {
           />
         </Container>
       </section>
+
+      {/* Client reviews, directly after the headline */}
+      <TestimonialsSection className="!pb-8" />
 
       {/* 2. Hero media */}
       <div className="mx-auto max-w-[1632px] pb-16 lg:pb-24">
@@ -149,23 +152,20 @@ const HomePage = () => {
         </CardGrid>
       </Section>
 
-      {/* 11. Selected work + client reviews */}
+      {/* 11. Selected work */}
       <Gate content="projects">
         <Section>
           <SplitHeading
             label="Selected work"
             title="Projects we’re proud of"
-            text="Websites for healthcare institutions, schools, local businesses and startups."
+            text="Websites for advisory, service, research, engineering, medical and retail businesses."
             action={<Button to="/projects" variant="outline">View all projects <ArrowRight size={16} aria-hidden="true" /></Button>}
           />
-          <div className="mt-16 grid grid-cols-1 gap-x-2 gap-y-12 md:grid-cols-3 lg:mt-24">
-            {getProjects(['school-of-hepatology', 'bharath-first-school', 'pech-weg']).map((project) => (
-              <ProjectCard key={project.id} project={project} />
-            ))}
+          <div className="mt-16 lg:mt-24">
+            <ProjectCarousel items={projects} />
           </div>
         </Section>
       </Gate>
-      <TestimonialsSection />
 
       {/* 12. Standards (engineering practices; certification badges only once approved) */}
       <StandardsSection />

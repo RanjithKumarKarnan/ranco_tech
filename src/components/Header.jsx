@@ -7,7 +7,7 @@ import { Button } from './ui';
 import { cx } from '../lib/cx';
 
 // Pages whose hero is dark: the header shows white text while it sits over them
-const DARK_HERO_ROUTES = ['/projects'];
+const DARK_HERO_ROUTES = [];
 
 const serviceItem = (slug) => {
   const s = services.find((x) => x.slug === slug);
